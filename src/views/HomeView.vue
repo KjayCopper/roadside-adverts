@@ -147,7 +147,6 @@ const faqs = [
   },
 ]
 
-const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
 </script>
 
 <template>
@@ -215,7 +214,7 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
           </div>
 
           <!-- Hero visual: tilted offer card, sticker and banner card -->
-          <div class="relative mx-auto w-full max-w-md pb-12 lg:pb-10" aria-hidden="true">
+          <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
             <span
               class="absolute -top-6 -right-2 z-20 inline-flex rotate-12 items-center gap-1.5 rounded-2xl cta-gradient px-4 py-2 font-display text-sm font-black tracking-widest text-white uppercase shadow-[0_12px_30px_-8px_rgba(244,63,94,0.8)] sm:-right-4"
             >
@@ -225,9 +224,6 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
             <div class="relative -rotate-2 rounded-3xl ring-gradient bg-ink-800/95 p-6 shadow-2xl sm:p-7">
               <div class="flex items-center justify-between">
                 <p class="font-display text-xs font-black tracking-[0.22em] text-gray-400 uppercase">The offer</p>
-                <div class="flex h-6 items-end gap-1">
-                  <span v-for="i in 4" :key="i" class="w-1 rounded-full cta-gradient" :style="{ height: `${[10, 20, 14, 24][i - 1]}px` }" />
-                </div>
               </div>
 
               <div class="mt-5 divide-y divide-gray-200/60">
@@ -250,27 +246,6 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
                     <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">From</p>
                     <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.bannerFrom }}</p>
                   </div>
-                </div>
-              </div>
-
-              <div class="mt-6 flex h-16 items-end justify-between gap-1.5">
-                <span
-                  v-for="(h, i) in eqBars"
-                  :key="i"
-                  class="wave-bar w-full rounded-full cta-gradient"
-                  :style="{ height: `${Math.round(h * 56)}px`, animationDelay: `${i * 90}ms` }"
-                />
-              </div>
-            </div>
-
-            <div class="absolute bottom-0 left-0 z-10 w-[72%] rotate-3 rounded-2xl card p-4 shadow-2xl sm:left-2">
-              <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl cta-gradient text-white">
-                  <AppIcon name="sparkle" :size="20" />
-                </span>
-                <div class="min-w-0">
-                  <p class="truncate font-display text-xs font-black tracking-widest text-electric-300 uppercase">Homepage banner</p>
-                  <p class="truncate font-display text-sm font-bold text-gray-900">Your brand, every visit</p>
                 </div>
               </div>
             </div>
