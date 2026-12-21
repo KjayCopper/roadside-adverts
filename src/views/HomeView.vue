@@ -6,9 +6,11 @@ import { site } from '@/config/site'
 
 const heroStats = [
   { value: '3', label: 'Ad breaks every hour' },
-  { value: '2', label: 'Products to choose from' },
+  { value: '2', label: 'Ways to share your community' },
   { value: '10', label: 'Audio files per campaign' },
 ]
+
+const communities = ['TruckersMP', 'HaulMP', 'Farming Simulator', 'VTCs', 'Convoys', 'Discord servers', 'Streamers']
 
 const products = [
   {
@@ -16,28 +18,28 @@ const products = [
     tag: 'ON AIR',
     icon: 'volume',
     title: 'Audio adverts',
-    pitch: 'Get in their ears, every hour.',
+    pitch: 'A voice for your community.',
     body: 'Your advert plays in the station breaks at :00, :20 and :40 past the hour. It sits right next to the music, every single hour.',
     points: [
       'Up to 10 audio files for one campaign',
       'You pick the start date, end date and play rate',
       'The station checks there is room in the schedule',
     ],
-    bestFor: 'Best for shops, events, garages and anyone with a voice to share.',
+    bestFor: 'For VTCs, convoys, events, servers and creators.',
   },
   {
     key: 'banner',
     tag: 'ON SCREEN',
     icon: 'globe',
     title: 'Website banners',
-    pitch: 'Get seen on every visit.',
+    pitch: 'Your community on the front page.',
     body: 'Your banner shows on the Roadside Radio homepage carousel. Every visitor sees it while your campaign is active.',
     points: [
       'Upload a ready-made image and add your link',
       'Shows only while your campaign is active',
       'More than one banner is welcome in a campaign',
     ],
-    bestFor: 'Best for driving clicks to your website or online shop.',
+    bestFor: 'For Discord servers, VTCs, events and websites.',
   },
 ]
 
@@ -85,6 +87,10 @@ const bannerSpecs = [
 
 const faqs = [
   {
+    q: 'Who is this for?',
+    a: 'Communities like TruckersMP, HaulMP and Farming Simulator, plus VTCs, convoys, Discord servers, streamers and event organisers. If you have a community to share, this is for you.',
+  },
+  {
     q: 'Do I need an advert made already?',
     a: 'Yes. For audio, send finished audio files that are ready to play. For banners, send a finished image. The station can tell you what works best before you start.',
   },
@@ -130,18 +136,18 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
             class="inline-flex items-center gap-2 rounded-full border border-live-500/40 bg-live-500/10 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-live-400 uppercase"
           >
             <span class="live-dot" />
-            On air right now
+            Made for online communities
           </span>
 
           <h1 class="mt-6 text-4xl leading-[0.95] font-black sm:text-6xl lg:text-7xl">
-            Get heard.<br />
-            Get seen.<br />
-            <span class="text-gradient">Get customers.</span>
+            Put your<br />
+            community<br />
+            <span class="text-gradient">on the air.</span>
           </h1>
 
           <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg">
-            Roadside Radio puts your business in front of real listeners and real visitors.
-            Advertise on air, on our website, or both.
+            Roadside Radio is built for TruckersMP, HaulMP, Farming Simulator and online
+            communities. Share your VTC, convoy, server or event with our listeners.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -150,7 +156,7 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
               class="inline-flex items-center gap-2 rounded-full cta-gradient px-7 py-3.5 font-display text-base font-bold text-white shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110"
             >
               <AppIcon name="mail" :size="18" />
-              Start your campaign
+              Share your community
             </a>
             <a
               href="#products"
@@ -162,7 +168,7 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
           </div>
 
           <p class="mt-4 text-xs text-gray-400">
-            Online accounts and applications are coming soon. Email us and we will set you up.
+            Online accounts and applications are coming soon. Email us and we will help you get started.
           </p>
 
           <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-gray-200 pt-6">
@@ -193,7 +199,7 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
               />
             </div>
 
-            <p class="mt-5 font-display text-lg font-bold text-gray-900">Your advert here.</p>
+            <p class="mt-5 font-display text-lg font-bold text-gray-900">Your community here.</p>
             <p class="mt-1 text-xs text-gray-400">Next to the music, every hour.</p>
           </div>
 
@@ -204,12 +210,28 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
                 <AppIcon name="sparkle" :size="22" />
               </span>
               <div class="min-w-0">
-                <p class="truncate font-display text-sm font-bold text-gray-900">Your brand, front and centre</p>
+                <p class="truncate font-display text-sm font-bold text-gray-900">Your community, front and centre</p>
                 <p class="truncate text-xs text-gray-400">Seen by every visitor to the site</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Built for communities strip -->
+    <section class="border-b border-gray-200 bg-ink-800/40 py-6">
+      <div class="wrap flex flex-col gap-4 sm:flex-row sm:items-center">
+        <p class="shrink-0 text-xs font-bold tracking-[0.18em] text-gray-400 uppercase">Built for</p>
+        <ul class="flex flex-wrap gap-2">
+          <li
+            v-for="name in communities"
+            :key="name"
+            class="rounded-full border border-gray-200 bg-ink-800/70 px-4 py-1.5 text-sm font-semibold text-gray-600"
+          >
+            {{ name }}
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -220,11 +242,11 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
           Two products. Zero guesswork.
         </p>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl">
-          Pick the reach that<br class="hidden sm:block" />
-          <span class="text-gradient">fits your business.</span>
+          Share your community<br class="hidden sm:block" />
+          <span class="text-gradient">in two simple ways.</span>
         </h2>
         <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">
-          We keep it simple. Choose audio adverts, website banners, or take both.
+          Pick audio adverts, website banners, or take both for your community.
         </p>
       </div>
 
@@ -284,10 +306,10 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
           <div class="max-w-2xl">
             <p class="text-xs font-bold tracking-widest text-magenta-400 uppercase">Do both</p>
             <h3 class="mt-2 font-display text-2xl font-black text-gray-900 sm:text-3xl">
-              Surround your customers, in their ears and on screen.
+              Got a convoy or a new VTC to launch?
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-gray-500 sm:text-base">
-              One campaign can carry audio adverts and website banners together. One request, one review, one price.
+              Use audio and a banner in one campaign. Tell listeners on air, and show visitors on the site. One request, one review, one price.
             </p>
           </div>
           <a
@@ -375,7 +397,7 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
         <SectionHeading
           eyebrow="Questions"
           title="Advert FAQ"
-          description="The things businesses ask us most often."
+          description="The things communities ask us most often."
         />
 
         <ul class="divide-y divide-gray-200">
@@ -407,10 +429,10 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
         <div class="relative">
           <p class="text-xs font-bold tracking-[0.2em] text-white/80 uppercase">Ready when you are</p>
           <h2 class="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-white sm:text-5xl">
-            Ready to get on air?
+            Ready to share your community?
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-sm text-white/85 sm:text-base">
-            Tell us what you want to promote. We will help you pick the right products and get your campaign moving.
+            Tell us about your VTC, convoy, server or event. We will help you pick the right products and get you on air.
           </p>
           <a
             :href="`mailto:${site.contact.email}`"
