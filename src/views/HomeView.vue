@@ -155,102 +155,143 @@ const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-gray-200">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div class="absolute -top-40 -left-20 h-[30rem] w-[30rem] animate-blob rounded-full bg-electric-600/35 blur-[120px]" />
-        <div class="absolute -top-24 right-[-6rem] h-[28rem] w-[28rem] animate-blob-slow rounded-full bg-magenta-600/30 blur-[120px]" />
-        <div class="absolute bottom-[-10rem] left-1/3 h-[24rem] w-[24rem] animate-blob rounded-full bg-live-600/25 blur-[120px]" />
+        <div class="absolute -top-48 left-[-6rem] h-[34rem] w-[34rem] animate-blob rounded-full bg-electric-600/35 blur-[130px]" />
+        <div class="absolute top-[-4rem] right-[-8rem] h-[30rem] w-[30rem] animate-blob-slow rounded-full bg-magenta-600/30 blur-[130px]" />
+        <div class="absolute bottom-[-12rem] left-1/3 h-[26rem] w-[26rem] animate-blob rounded-full bg-live-600/25 blur-[120px]" />
         <HexagonField
-          :count="60"
-          :seed="90210"
-          mask="linear-gradient(to bottom, #000 25%, transparent)"
+          :count="70"
+          :seed="71422"
+          mask="linear-gradient(to bottom, #000 30%, transparent)"
         />
       </div>
 
-      <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
-        <div>
-          <span
-            class="inline-flex items-center gap-2 rounded-full border border-live-500/40 bg-live-500/10 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-live-400 uppercase"
-          >
-            <span class="live-dot" />
-            On air. On screen. On your side.
-          </span>
-
-          <h1 class="mt-6 text-5xl leading-[0.9] font-black tracking-tight uppercase sm:text-7xl lg:text-8xl">
-            We put you<br />
-            <span class="text-gradient">on air.</span>
-          </h1>
-
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg">
-            You have something to say. We make sure people hear it and see it.
-            Roadside Radio reaches listeners and visitors every day.
-            Big business, small business, community or event: we get you in front of them.
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              :href="`mailto:${site.contact.email}`"
-              class="inline-flex items-center gap-2 rounded-full cta-gradient px-8 py-4 font-display text-base font-black tracking-wide text-white uppercase shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110"
-            >
-              <AppIcon name="mail" :size="18" />
-              Get started
-            </a>
-            <a
-              href="#products"
-              class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-4 font-display text-sm font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
-            >
-              See prices
-              <AppIcon name="arrow-down" :size="16" class="text-electric-300" />
-            </a>
-          </div>
-
-          <p class="mt-4 text-xs text-gray-400">
-            Online accounts and applications are coming soon. Email us and we will get you started.
-          </p>
-
-          <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-gray-200 pt-6">
-            <div v-for="stat in heroStats" :key="stat.label">
-              <dt class="sr-only">{{ stat.label }}</dt>
-              <dd class="font-display text-4xl font-black text-gradient">{{ stat.value }}</dd>
-              <dd class="mt-1 text-xs leading-snug text-gray-400">{{ stat.label }}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- Hero visual: on air card + banner card -->
-        <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
-          <div class="relative rounded-3xl ring-gradient bg-ink-800/90 p-6 shadow-2xl">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 rounded-full bg-live-500/15 px-3 py-1 text-[11px] font-bold tracking-widest text-live-400">
-                <span class="live-dot" /> ON AIR
-              </span>
-              <span class="text-xs font-bold tracking-widest text-gray-400">:20 BREAK</span>
-            </div>
-
-            <div class="mt-6 flex h-24 items-end justify-between gap-1.5">
+      <div class="wrap pt-12 pb-14 lg:pt-16 lg:pb-20">
+        <div class="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span
-                v-for="(h, i) in eqBars"
-                :key="i"
-                class="wave-bar w-full rounded-full cta-gradient"
-                :style="{ height: `${Math.round(h * 80)}px`, animationDelay: `${i * 90}ms` }"
-              />
+                class="inline-flex items-center gap-2 rounded-full border border-live-500/40 bg-live-500/10 px-4 py-1.5 text-[11px] font-black tracking-[0.18em] text-live-400 uppercase"
+              >
+                <span class="live-dot" />
+                On air. On screen.
+              </span>
+              <span class="text-[11px] font-bold tracking-[0.22em] text-gray-400 uppercase">
+                Roadside Radio advertising
+              </span>
             </div>
 
-            <p class="mt-5 font-display text-lg font-bold text-gray-900">Your advert here.</p>
-            <p class="mt-1 text-xs text-gray-400">Next to the music, every hour.</p>
+            <h1 class="mt-6 text-6xl leading-[0.84] font-black tracking-tighter uppercase sm:text-7xl lg:text-8xl">
+              Get heard.<br />
+              Get seen.<br />
+              <span class="text-gradient">Get results.</span>
+            </h1>
+
+            <p class="mt-7 max-w-lg text-base leading-relaxed text-gray-500 sm:text-lg">
+              We put your advert on the air and on the screen.
+              Businesses, communities, events: Roadside Radio gets you in front of
+              listeners and visitors, every hour, every day.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                :href="`mailto:${site.contact.email}`"
+                class="inline-flex items-center gap-2 rounded-full cta-gradient px-8 py-4 font-display text-base font-black tracking-wide text-white uppercase shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110"
+              >
+                <AppIcon name="mail" :size="18" />
+                Get started
+              </a>
+              <a
+                href="#products"
+                class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-4 font-display text-sm font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
+              >
+                See prices
+                <AppIcon name="arrow-down" :size="16" class="text-electric-300" />
+              </a>
+            </div>
+
+            <p class="mt-4 text-xs text-gray-400">
+              Online accounts and applications are coming soon. Email us and we will get you started.
+            </p>
           </div>
 
-          <div class="relative z-10 -mt-4 ml-auto w-[88%] rounded-2xl card p-5 shadow-2xl">
-            <p class="text-[11px] font-bold tracking-widest text-electric-300 uppercase">Homepage banner</p>
-            <div class="mt-3 flex items-center gap-3">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl cta-gradient text-white">
-                <AppIcon name="sparkle" :size="22" />
-              </span>
-              <div class="min-w-0">
-                <p class="truncate font-display text-sm font-bold text-gray-900">Your brand, front and centre</p>
-                <p class="truncate text-xs text-gray-400">Seen by every visitor to the site</p>
+          <!-- Hero visual: tilted offer card, sticker and banner card -->
+          <div class="relative mx-auto w-full max-w-md pb-12 lg:pb-10" aria-hidden="true">
+            <span
+              class="absolute -top-6 -right-2 z-20 inline-flex rotate-12 items-center gap-1.5 rounded-2xl cta-gradient px-4 py-2 font-display text-sm font-black tracking-widest text-white uppercase shadow-[0_12px_30px_-8px_rgba(244,63,94,0.8)] sm:-right-4"
+            >
+              <span class="live-dot" /> On air
+            </span>
+
+            <div class="relative -rotate-2 rounded-3xl ring-gradient bg-ink-800/95 p-6 shadow-2xl sm:p-7">
+              <div class="flex items-center justify-between">
+                <p class="font-display text-xs font-black tracking-[0.22em] text-gray-400 uppercase">The offer</p>
+                <div class="flex h-6 items-end gap-1">
+                  <span v-for="i in 4" :key="i" class="w-1 rounded-full cta-gradient" :style="{ height: `${[10, 20, 14, 24][i - 1]}px` }" />
+                </div>
+              </div>
+
+              <div class="mt-5 divide-y divide-gray-200/60">
+                <div class="flex items-center justify-between gap-4 pb-4">
+                  <div>
+                    <p class="font-display text-[11px] font-black tracking-[0.2em] text-electric-300 uppercase">01</p>
+                    <p class="font-display text-xl leading-tight font-black tracking-tight text-gray-900 uppercase">Audio adverts</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">From</p>
+                    <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.audioFrom }}</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-4">
+                  <div>
+                    <p class="font-display text-[11px] font-black tracking-[0.2em] text-magenta-400 uppercase">02</p>
+                    <p class="font-display text-xl leading-tight font-black tracking-tight text-gray-900 uppercase">Website banners</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">From</p>
+                    <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.bannerFrom }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex h-16 items-end justify-between gap-1.5">
+                <span
+                  v-for="(h, i) in eqBars"
+                  :key="i"
+                  class="wave-bar w-full rounded-full cta-gradient"
+                  :style="{ height: `${Math.round(h * 56)}px`, animationDelay: `${i * 90}ms` }"
+                />
+              </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 z-10 w-[72%] rotate-3 rounded-2xl card p-4 shadow-2xl sm:left-2">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl cta-gradient text-white">
+                  <AppIcon name="sparkle" :size="20" />
+                </span>
+                <div class="min-w-0">
+                  <p class="truncate font-display text-xs font-black tracking-widest text-electric-300 uppercase">Homepage banner</p>
+                  <p class="truncate font-display text-sm font-bold text-gray-900">Your brand, every visit</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Stat band -->
+      <div
+        class="relative border-t border-white/10"
+        style="background-image: linear-gradient(90deg, #be123c 0%, #e11d48 45%, #f43f5e 75%, #fb923c 100%)"
+      >
+        <dl class="wrap grid grid-cols-3 divide-x divide-white/20 py-5 text-white">
+          <div v-for="stat in heroStats" :key="stat.label" class="px-4 first:pl-0 last:pr-0 sm:px-8">
+            <dt class="sr-only">{{ stat.label }}</dt>
+            <dd class="font-display text-3xl leading-none font-black sm:text-4xl">{{ stat.value }}</dd>
+            <dd class="mt-1.5 text-[11px] leading-snug font-bold tracking-wide text-white/85 uppercase sm:text-xs">
+              {{ stat.label }}
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
