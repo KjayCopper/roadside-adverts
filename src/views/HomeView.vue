@@ -1,29 +1,43 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
-import PageHero from '@/components/PageHero.vue'
+import HexagonField from '@/components/HexagonField.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { site } from '@/config/site'
 
-const packages = [
+const heroStats = [
+  { value: '3', label: 'Ad breaks every hour' },
+  { value: '2', label: 'Products to choose from' },
+  { value: '10', label: 'Audio files per campaign' },
+]
+
+const products = [
   {
+    key: 'audio',
+    tag: 'ON AIR',
     icon: 'volume',
     title: 'Audio adverts',
-    body: 'Your advert plays on air in the station breaks. The breaks run at :00, :20 and :40 past the hour, every hour, next to the music.',
+    pitch: 'Get in their ears, every hour.',
+    body: 'Your advert plays in the station breaks at :00, :20 and :40 past the hour. It sits right next to the music, every single hour.',
     points: [
-      'Upload up to 10 audio files for one campaign',
-      'Choose the start date, end date and how often it plays',
-      'The station checks there is room in the schedule before it is approved',
+      'Up to 10 audio files for one campaign',
+      'You pick the start date, end date and play rate',
+      'The station checks there is room in the schedule',
     ],
+    bestFor: 'Best for shops, events, garages and anyone with a voice to share.',
   },
   {
+    key: 'banner',
+    tag: 'ON SCREEN',
     icon: 'globe',
     title: 'Website banners',
-    body: 'Your banner shows on the Roadside Radio homepage, in the advert carousel, to everyone who visits the site.',
+    pitch: 'Get seen on every visit.',
+    body: 'Your banner shows on the Roadside Radio homepage carousel. Every visitor sees it while your campaign is active.',
     points: [
-      'Upload a ready-made image and link it to your website',
+      'Upload a ready-made image and add your link',
       'Shows only while your campaign is active',
-      'The site picks a random mix of banners on each visit',
+      'More than one banner is welcome in a campaign',
     ],
+    bestFor: 'Best for driving clicks to your website or online shop.',
   },
 ]
 
@@ -31,81 +45,48 @@ const steps = [
   {
     icon: 'users',
     title: 'Create an account',
-    body: 'Make an account on this site with your contact details. You will use it to send campaigns and follow their progress.',
+    body: 'Sign up with your contact details. This is where you send campaigns and follow them.',
   },
   {
     icon: 'ticket',
-    title: 'Build your campaign',
-    body: 'Pick audio, a banner or both. Choose your dates and how often the advert should play. Then upload your audio files or banner image.',
+    title: 'Pick your products',
+    body: 'Choose audio, a banner or both. Set your dates and play rate, then upload your files.',
   },
   {
     icon: 'shield',
-    title: 'We review it',
-    body: 'The station team checks your campaign and your files. We approve it or decline it, and you see the result in your account.',
+    title: 'We check it',
+    body: 'The station team reviews your campaign and files. You see the answer in your account.',
   },
   {
     icon: 'check',
-    title: 'Confirm and pay',
-    body: 'Once approved, the station sets the price. You pay, and the campaign is ready to run.',
+    title: 'Approve and pay',
+    body: 'We set the price after approval. You pay, and your campaign is locked in.',
   },
   {
     icon: 'radio-tower',
     title: 'Go live',
-    body: 'On your start date the advert goes live. You can see if it is scheduled, active or finished in your account.',
+    body: 'On your start date your advert goes live. You can watch its status in your account.',
   },
 ]
 
 const audioSpecs = [
   'MP3, AAC, M4A, WAV, FLAC, OGG or WMA files',
-  'Up to 10 files for one campaign, each up to 100 MB',
-  'The advert plays in the breaks at :00, :20 and :40 past the hour',
-  'The station checks schedule space when it approves the campaign',
+  'Up to 10 files per campaign, each up to 100 MB',
+  'Plays at :00, :20 and :40 past the hour',
+  'We check schedule space when we approve it',
 ]
 
 const bannerSpecs = [
   'JPG, PNG, WebP or GIF image, up to 10 MB',
-  'Add a link and a short text description for the banner',
-  'Shown on the Roadside Radio homepage carousel',
-  'You can send more than one banner for one campaign',
-]
-
-const statuses = [
-  {
-    label: 'Awaiting review',
-    body: 'You sent the campaign. The station has not made a decision yet.',
-    tone: 'text-magenta-400',
-  },
-  {
-    label: 'Approved',
-    body: 'The station said yes. Payment is the next step.',
-    tone: 'text-electric-300',
-  },
-  {
-    label: 'Scheduled',
-    body: 'Paid and approved. The start date is still in the future.',
-    tone: 'text-electric-300',
-  },
-  {
-    label: 'Active',
-    body: 'The campaign is running now.',
-    tone: 'text-emerald-400',
-  },
-  {
-    label: 'Declined',
-    body: 'The station said no. You can change the campaign and send it again.',
-    tone: 'text-gray-500',
-  },
-  {
-    label: 'Expired',
-    body: 'The end date passed. The campaign has stopped.',
-    tone: 'text-gray-500',
-  },
+  'Add a link and a short text description',
+  'Shows on the Roadside Radio homepage carousel',
+  'Send more than one banner for one campaign',
 ]
 
 const faqs = [
   {
     q: 'Do I need an advert made already?',
-    a: 'Yes. For audio adverts, send finished audio files that are ready to play. For banners, send a finished image. The station can tell you what works best before you start.',
+    a: 'Yes. For audio, send finished audio files that are ready to play. For banners, send a finished image. The station can tell you what works best before you start.',
   },
   {
     q: 'Can I have audio and a banner in one campaign?',
@@ -125,83 +106,218 @@ const faqs = [
   },
 ]
 
+const eqBars = [0.5, 0.9, 0.35, 0.75, 1, 0.6, 0.85, 0.4, 0.7, 0.95, 0.5, 0.8]
 </script>
 
 <template>
   <div>
-    <PageHero
-      eyebrow="How adverts work"
-      title="Advertise on Roadside Radio"
-      description="Put your business on Roadside Radio. Run an audio advert in the station breaks, a banner on our homepage, or both. Here is how it works, from your first request to going live."
-    >
-      <div class="flex flex-wrap gap-3">
-        <a
-          :href="`mailto:${site.contact.email}`"
-          class="inline-flex items-center gap-2 rounded-full cta-gradient px-6 py-3 font-display text-sm font-bold text-white transition hover:brightness-110"
-        >
-          <AppIcon name="mail" :size="17" />
-          Ask us a question
-        </a>
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-5 py-3 text-sm font-medium text-gray-600"
-        >
-          <AppIcon name="clock" :size="16" class="text-electric-400" />
-          Online applications are coming soon
-        </span>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-gray-200">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute -top-40 -left-20 h-[28rem] w-[28rem] animate-blob rounded-full bg-electric-600/30 blur-[120px]" />
+        <div class="absolute -top-24 right-[-6rem] h-[26rem] w-[26rem] animate-blob-slow rounded-full bg-magenta-600/25 blur-[120px]" />
+        <div class="absolute bottom-[-10rem] left-1/3 h-[22rem] w-[22rem] animate-blob rounded-full bg-live-600/20 blur-[120px]" />
+        <HexagonField
+          :count="56"
+          :seed="90210"
+          mask="linear-gradient(to bottom, #000 20%, transparent)"
+        />
       </div>
-    </PageHero>
 
-    <!-- Ways to advertise -->
-    <section class="wrap py-12 lg:py-16">
-      <SectionHeading
-        eyebrow="Two ways to advertise"
-        title="On air and on the website"
-        description="A campaign can use one of these, or both together."
-      />
-
-      <div class="mt-10 grid gap-5 lg:grid-cols-2">
-        <article
-          v-for="(item, i) in packages"
-          :key="item.title"
-          v-reveal="{ delay: i * 100 }"
-          class="card p-7"
-        >
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl cta-gradient text-white">
-            <AppIcon :name="item.icon" :size="22" />
+      <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+        <div>
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-live-500/40 bg-live-500/10 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-live-400 uppercase"
+          >
+            <span class="live-dot" />
+            On air right now
           </span>
-          <h3 class="mt-5 font-display text-2xl font-black text-gray-900">{{ item.title }}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-500">{{ item.body }}</p>
-          <ul class="mt-5 space-y-2.5">
+
+          <h1 class="mt-6 text-4xl leading-[0.95] font-black sm:text-6xl lg:text-7xl">
+            Get heard.<br />
+            Get seen.<br />
+            <span class="text-gradient">Get customers.</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg">
+            Roadside Radio puts your business in front of real listeners and real visitors.
+            Advertise on air, on our website, or both.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              :href="`mailto:${site.contact.email}`"
+              class="inline-flex items-center gap-2 rounded-full cta-gradient px-7 py-3.5 font-display text-base font-bold text-white shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110"
+            >
+              <AppIcon name="mail" :size="18" />
+              Start your campaign
+            </a>
+            <a
+              href="#products"
+              class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3.5 font-display text-sm font-bold text-gray-900 transition hover:border-electric-400 hover:bg-gray-100"
+            >
+              See the two products
+              <AppIcon name="arrow-down" :size="16" class="text-electric-300" />
+            </a>
+          </div>
+
+          <p class="mt-4 text-xs text-gray-400">
+            Online accounts and applications are coming soon. Email us and we will set you up.
+          </p>
+
+          <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-gray-200 pt-6">
+            <div v-for="stat in heroStats" :key="stat.label">
+              <dt class="sr-only">{{ stat.label }}</dt>
+              <dd class="font-display text-3xl font-black text-gradient">{{ stat.value }}</dd>
+              <dd class="mt-1 text-xs leading-snug text-gray-400">{{ stat.label }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero visual: on air card + banner card -->
+        <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
+          <div class="relative rounded-3xl ring-gradient bg-ink-800/90 p-6 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full bg-live-500/15 px-3 py-1 text-[11px] font-bold tracking-widest text-live-400">
+                <span class="live-dot" /> ON AIR
+              </span>
+              <span class="text-xs font-bold tracking-widest text-gray-400">:20 BREAK</span>
+            </div>
+
+            <div class="mt-6 flex h-24 items-end justify-between gap-1.5">
+              <span
+                v-for="(h, i) in eqBars"
+                :key="i"
+                class="wave-bar w-full rounded-full cta-gradient"
+                :style="{ height: `${Math.round(h * 80)}px`, animationDelay: `${i * 90}ms` }"
+              />
+            </div>
+
+            <p class="mt-5 font-display text-lg font-bold text-gray-900">Your advert here.</p>
+            <p class="mt-1 text-xs text-gray-400">Next to the music, every hour.</p>
+          </div>
+
+          <div class="relative z-10 -mt-4 ml-auto w-[88%] rounded-2xl card p-5 shadow-2xl">
+            <p class="text-[11px] font-bold tracking-widest text-electric-300 uppercase">Homepage banner</p>
+            <div class="mt-3 flex items-center gap-3">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl cta-gradient text-white">
+                <AppIcon name="sparkle" :size="22" />
+              </span>
+              <div class="min-w-0">
+                <p class="truncate font-display text-sm font-bold text-gray-900">Your brand, front and centre</p>
+                <p class="truncate text-xs text-gray-400">Seen by every visitor to the site</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two products -->
+    <section id="products" class="wrap py-16 lg:py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="mb-3 text-xs font-semibold tracking-[0.18em] text-electric-300 uppercase">
+          Two products. Zero guesswork.
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl">
+          Pick the reach that<br class="hidden sm:block" />
+          <span class="text-gradient">fits your business.</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">
+          We keep it simple. Choose audio adverts, website banners, or take both.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <article
+          v-for="(item, i) in products"
+          :key="item.key"
+          v-reveal="{ delay: i * 120 }"
+          class="group relative flex flex-col overflow-hidden rounded-3xl ring-gradient bg-ink-800/80 p-7 transition duration-300 hover:-translate-y-1 sm:p-9"
+        >
+          <div
+            class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full blur-[90px] transition group-hover:scale-110"
+            :class="item.key === 'audio' ? 'bg-electric-600/25' : 'bg-magenta-600/20'"
+            aria-hidden="true"
+          />
+
+          <div class="relative flex items-center justify-between">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl cta-gradient text-white shadow-lg">
+              <AppIcon :name="item.icon" :size="26" />
+            </span>
+            <span class="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-[11px] font-bold tracking-widest text-electric-300">
+              {{ item.tag }}
+            </span>
+          </div>
+
+          <h3 class="relative mt-6 font-display text-3xl font-black text-gray-900 sm:text-4xl">
+            {{ item.title }}
+          </h3>
+          <p class="relative mt-2 font-display text-xl font-bold text-gradient">{{ item.pitch }}</p>
+          <p class="relative mt-4 text-sm leading-relaxed text-gray-500 sm:text-base">{{ item.body }}</p>
+
+          <ul class="relative mt-6 space-y-3">
             <li
               v-for="point in item.points"
               :key="point"
-              class="flex items-start gap-2.5 text-sm text-gray-600"
+              class="flex items-start gap-3 text-sm text-gray-600"
             >
-              <AppIcon name="check" :size="16" class="mt-0.5 shrink-0 text-electric-400" />
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full cta-gradient text-white">
+                <AppIcon name="check" :size="12" :stroke-width="2.6" />
+              </span>
               {{ point }}
             </li>
           </ul>
+
+          <p class="relative mt-7 border-t border-gray-200 pt-5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            {{ item.bestFor }}
+          </p>
         </article>
+      </div>
+
+      <!-- Both together -->
+      <div
+        v-reveal
+        class="relative mt-6 overflow-hidden rounded-3xl border border-electric-500/30 bg-gradient-to-r from-electric-600/20 via-ink-800 to-magenta-600/15 p-7 sm:p-9"
+      >
+        <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold tracking-widest text-magenta-400 uppercase">Do both</p>
+            <h3 class="mt-2 font-display text-2xl font-black text-gray-900 sm:text-3xl">
+              Surround your customers, in their ears and on screen.
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-500 sm:text-base">
+              One campaign can carry audio adverts and website banners together. One request, one review, one price.
+            </p>
+          </div>
+          <a
+            :href="`mailto:${site.contact.email}`"
+            class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-sm font-bold text-gray-900 transition hover:bg-gray-100"
+          >
+            <AppIcon name="mail" :size="17" class="text-electric-300" />
+            Ask us about both
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- Steps -->
-    <section class="wrap pb-12 lg:pb-16">
+    <section class="wrap pb-16 lg:pb-24">
       <SectionHeading
         eyebrow="The process"
-        title="From request to on air"
-        description="Five steps. You can see where your campaign is at every stage."
+        title="Live in 5 simple steps"
+        description="You can see where your campaign is at every stage."
       />
 
-      <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <li
           v-for="(step, i) in steps"
           :key="step.title"
           v-reveal="{ delay: i * 80 }"
           class="card flex h-full flex-col p-6"
         >
-          <div class="flex items-center gap-3">
-            <span class="font-display text-3xl font-black text-gradient">{{ i + 1 }}</span>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-4xl font-black text-gradient">{{ i + 1 }}</span>
             <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-electric-300">
               <AppIcon :name="step.icon" :size="19" />
             </span>
@@ -213,10 +329,10 @@ const faqs = [
     </section>
 
     <!-- What you need -->
-    <section class="wrap pb-12 lg:pb-16">
+    <section class="wrap pb-16 lg:pb-24">
       <SectionHeading
         eyebrow="What you need"
-        title="Files and details"
+        title="The files and details"
         description="Have these ready before you send a campaign."
       />
 
@@ -253,31 +369,8 @@ const faqs = [
       </div>
     </section>
 
-    <!-- Campaign statuses -->
-    <section class="wrap pb-12 lg:pb-16">
-      <SectionHeading
-        eyebrow="Your campaign"
-        title="What the status means"
-        description="Every campaign shows one status in your account."
-      />
-
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <li
-          v-for="status in statuses"
-          :key="status.label"
-          v-reveal
-          class="rounded-2xl border border-gray-200 bg-gray-50/70 p-5"
-        >
-          <p class="font-display text-sm font-bold uppercase tracking-wide" :class="status.tone">
-            {{ status.label }}
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-gray-500">{{ status.body }}</p>
-        </li>
-      </ul>
-    </section>
-
     <!-- FAQ -->
-    <section class="wrap pb-12 lg:pb-16">
+    <section class="wrap pb-16 lg:pb-24">
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <SectionHeading
           eyebrow="Questions"
@@ -286,7 +379,7 @@ const faqs = [
         />
 
         <ul class="divide-y divide-gray-200">
-          <li v-for="(faq, i) in faqs" :key="faq.q">
+          <li v-for="faq in faqs" :key="faq.q">
             <details class="group py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
                 <span class="font-display text-base font-bold text-gray-900">{{ faq.q }}</span>
@@ -303,25 +396,31 @@ const faqs = [
       </div>
     </section>
 
-    <!-- Contact strip -->
+    <!-- Final call to action -->
     <section class="wrap">
-      <div
-        class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-gray-200 bg-gradient-to-r from-electric-600/15 via-magenta-600/15 to-electric-600/15 p-8 sm:flex-row sm:items-center"
-      >
-        <div>
-          <h2 class="text-2xl">Want to advertise with us?</h2>
-          <p class="mt-2 max-w-xl text-sm text-gray-500 sm:text-base">
-            Online accounts and campaign applications are coming soon. In the meantime, email the
-            station team and we will help you plan your campaign.
+      <div class="relative overflow-hidden rounded-4xl p-10 text-center sm:p-16" style="background-image: linear-gradient(135deg, #be123c 0%, #e11d48 35%, #f43f5e 60%, #fb923c 100%)">
+        <HexagonField
+          :count="36"
+          :seed="4477"
+          mask="linear-gradient(to bottom, #000, transparent)"
+        />
+        <div class="relative">
+          <p class="text-xs font-bold tracking-[0.2em] text-white/80 uppercase">Ready when you are</p>
+          <h2 class="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-white sm:text-5xl">
+            Ready to get on air?
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm text-white/85 sm:text-base">
+            Tell us what you want to promote. We will help you pick the right products and get your campaign moving.
           </p>
+          <a
+            :href="`mailto:${site.contact.email}`"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-display text-base font-bold text-gray-900 shadow-xl transition hover:bg-gray-100"
+          >
+            <AppIcon name="mail" :size="18" />
+            {{ site.contact.email }}
+          </a>
+          <p class="mt-5 text-xs text-white/75">Online accounts and applications are coming soon.</p>
         </div>
-        <a
-          :href="`mailto:${site.contact.email}`"
-          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-sm font-bold text-gray-900 transition hover:bg-gray-100"
-        >
-          <AppIcon name="mail" :size="17" />
-          {{ site.contact.email }}
-        </a>
       </div>
     </section>
   </div>
