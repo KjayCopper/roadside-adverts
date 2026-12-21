@@ -11,4 +11,9 @@ export const site = {
   contact: {
     email: 'hello@roadsideradio.co.uk',
   },
+  // Starting prices. Change these when the prices are decided.
+  pricing: {
+    audioFrom: '£TBC',
+    bannerFrom: '£TBC',
+  },
 }
