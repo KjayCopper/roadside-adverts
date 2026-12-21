@@ -10,16 +10,6 @@ const heroStats = [
   { value: '10', label: 'Audio files per campaign' },
 ]
 
-const tickerItems = [
-  'ON AIR',
-  'ON SCREEN',
-  'EVERY HOUR',
-  'FOR BUSINESSES',
-  'FOR COMMUNITIES',
-  'FOR EVENTS',
-  'FOR CREATORS',
-]
-
 const usps = [
   {
     icon: 'volume',
@@ -46,7 +36,6 @@ const usps = [
 const products = [
   {
     key: 'audio',
-    tag: 'ON AIR',
     icon: 'volume',
     title: 'Audio adverts',
     pitch: 'Be heard. Every hour.',
@@ -62,7 +51,6 @@ const products = [
   },
   {
     key: 'banner',
-    tag: 'ON SCREEN',
     icon: 'globe',
     title: 'Website banners',
     pitch: 'Be seen. Every visit.',
@@ -167,17 +155,10 @@ const faqs = [
       <div class="wrap pt-12 pb-14 lg:pt-16 lg:pb-20">
         <div class="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span
-                class="inline-flex items-center gap-2 rounded-full border border-live-500/40 bg-live-500/10 px-4 py-1.5 text-[11px] font-black tracking-[0.18em] text-live-400 uppercase"
-              >
-                <span class="live-dot" />
-                On air. On screen.
-              </span>
-              <span class="text-[11px] font-bold tracking-[0.22em] text-gray-400 uppercase">
-                Roadside Radio advertising
-              </span>
-            </div>
+            <p class="flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-gray-400 uppercase">
+              <span class="h-px w-6 cta-gradient" />
+              Roadside Radio advertising
+            </p>
 
             <h1 class="mt-6 text-6xl leading-[0.84] font-black tracking-tighter uppercase sm:text-7xl lg:text-8xl">
               Get heard.<br />
@@ -215,12 +196,6 @@ const faqs = [
 
           <!-- Hero visual: tilted offer card, sticker and banner card -->
           <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
-            <span
-              class="absolute -top-6 -right-2 z-20 inline-flex rotate-12 items-center gap-1.5 rounded-2xl cta-gradient px-4 py-2 font-display text-sm font-black tracking-widest text-white uppercase shadow-[0_12px_30px_-8px_rgba(244,63,94,0.8)] sm:-right-4"
-            >
-              <span class="live-dot" /> On air
-            </span>
-
             <div class="relative -rotate-2 rounded-3xl ring-gradient bg-ink-800/95 p-6 shadow-2xl sm:p-7">
               <div class="flex items-center justify-between">
                 <p class="font-display text-xs font-black tracking-[0.22em] text-gray-400 uppercase">The offer</p>
@@ -269,18 +244,6 @@ const faqs = [
         </dl>
       </div>
     </section>
-
-    <!-- Marquee ticker -->
-    <div class="overflow-hidden border-b border-gray-200 bg-ink-800/60 py-3" aria-hidden="true">
-      <div class="flex w-max animate-marquee items-center gap-6">
-        <template v-for="n in 2" :key="n">
-          <template v-for="item in tickerItems" :key="`${n}-${item}`">
-            <span class="font-display text-sm font-black tracking-[0.2em] text-gray-500 uppercase">{{ item }}</span>
-            <span class="h-1.5 w-1.5 rounded-full cta-gradient" />
-          </template>
-        </template>
-      </div>
-    </div>
 
     <!-- Why us -->
     <section class="wrap py-16 lg:py-24">
@@ -347,12 +310,9 @@ const faqs = [
               aria-hidden="true"
             />
 
-            <div class="relative flex items-center justify-between">
+            <div class="relative">
               <span class="flex h-14 w-14 items-center justify-center rounded-2xl cta-gradient text-white shadow-lg">
                 <AppIcon :name="item.icon" :size="26" />
-              </span>
-              <span class="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-[11px] font-bold tracking-widest text-electric-300">
-                {{ item.tag }}
               </span>
             </div>
 
