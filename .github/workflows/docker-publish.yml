@@ -1,0 +1,129 @@
+name: Build and publish image
+
+# Builds the site and publishes a multi-arch container image to GHCR:
+#   ghcr.io/<owner>/roadside-adverts:latest
+#
+# A second job boots the freshly built image and checks it serves the page.
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  VITE_STATION_URL: ${{ vars.VITE_STATION_URL }}
+
+jobs:
+  publish:
+    name: Build & publish
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # GHCR requires a lowercase repository path.
+      - name: Compute image name
+        id: image
+        run: echo "name=${GITHUB_REPOSITORY_OWNER,,}/roadside-adverts" >> "$GITHUB_OUTPUT"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Work out tags and labels
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ steps.image.outputs.name }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VITE_STATION_URL=${{ env.VITE_STATION_URL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  smoke-test:
+    name: Smoke test image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build for the local platform
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          load: true
+          tags: roadside-adverts:smoke
+          build-args: |
+            VITE_STATION_URL=${{ env.VITE_STATION_URL }}
+          cache-from: type=gha
+
+      - name: Start the container
+        run: |
+          set -euo pipefail
+          docker run -d --name adverts -p 8080:80 roadside-adverts:smoke
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/healthz >/dev/null 2>&1; then
+              echo "nginx is up after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "nginx never came up" >&2
+          exit 1
+
+      - name: Check the responses
+        run: |
+          set -euo pipefail
+          base=http://localhost:8080
+
+          curl -fsS "$base/healthz"
+          curl -fsS "$base/" | grep -q '<div id="app">'
+          curl -fsS "$base/" | grep -q 'Roadside Adverts'
+
+          code=$(curl -s -o /tmp/any.html -w '%{http_code}' "$base/anything")
+          test "$code" = "200" || { echo "GET /anything returned $code"; exit 1; }
+          grep -q '<div id="app">' /tmp/any.html

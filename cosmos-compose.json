@@ -1,0 +1,38 @@
+{
+  "cosmos-installer": {
+    "form": [],
+    "post-install": [
+      {
+        "type": "success",
+        "name": "ready",
+        "label": "Roadside Adverts is installed. Open the address you chose during setup to read how advertising works."
+      }
+    ]
+  },
+  "minVersion": "0.8.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/kjaycopper/roadside-adverts:latest",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://raw.githubusercontent.com/KjayCopper/roadside-adverts/main/icon.png"
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:80",
+          "mode": "SERVAPP",
+          "BlockCommonBots": true,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    }
+  }
+}

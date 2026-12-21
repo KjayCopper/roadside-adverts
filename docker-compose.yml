@@ -1,0 +1,25 @@
+# Roadside Adverts - plain Docker Compose
+#
+#   docker compose up -d --build     # build the image from this folder
+#   docker compose up -d             # pull the published image from GHCR
+#
+# Then open http://localhost:8080
+
+services:
+  roadside-adverts:
+    image: ghcr.io/kjaycopper/roadside-adverts:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_STATION_URL: ${VITE_STATION_URL:-}
+    container_name: roadside-adverts
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

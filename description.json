@@ -1,0 +1,12 @@
+{
+  "name": "Roadside Adverts",
+  "version": "0.1.0",
+  "slug": "roadside-adverts",
+  "category": "Website",
+  "description": "Customer site for Roadside Radio advertising. Explains how audio adverts and website banners work. Account login and campaign applications are planned.",
+  "platform": "linux",
+  "image": "ghcr.io/kjaycopper/roadside-adverts:latest",
+  "repository": "https://github.com/KjayCopper/roadside-adverts",
+  "architectures": ["amd64", "arm64"],
+  "icon": "https://raw.githubusercontent.com/KjayCopper/roadside-adverts/main/icon.png"
+}

@@ -1,0 +1,389 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Roadside Radio — design tokens
+   Tailwind CSS v4: everything declared in @theme becomes a real utility,
+   e.g. --color-electric-500 -> bg-electric-500 / text-electric-500.
+   Change the palette here and the whole site follows.
+   ========================================================================== */
+@theme {
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Roboto', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Neutral "ink" scale — dark surfaces. ink-900 is the site canvas. */
+  --color-ink-950: #17171e;
+  --color-ink-900: #20202a;
+  --color-ink-800: #292933;
+  --color-ink-700: #353542;
+  --color-ink-600: #474756;
+
+  /* Remap Tailwind's neutral greys so existing utilities follow the dark
+     theme automatically: former light surfaces become dark surfaces, former
+     dark text becomes light text. Opacity modifiers keep working as-is. */
+  --color-gray-50: #262630;
+  --color-gray-100: #2c2c37;
+  --color-gray-200: #353542;
+  --color-gray-300: #444451;
+  --color-gray-400: #9a9aac;
+  --color-gray-500: #b2b2c2;
+  --color-gray-600: #cdcdda;
+  --color-gray-700: #e0e0ea;
+  --color-gray-800: #ededf4;
+  --color-gray-900: #f7f7fb;
+
+  /* Accent scales — coral + peach.
+     The legacy `electric` / `magenta` names are kept as aliases so the
+     existing utility classes keep working; the values now sit in the
+     coral / peach family, which reads well against the ink-900 canvas. */
+  --color-electric-200: #ffe4e6;
+  --color-electric-300: #fecdd3;
+  --color-electric-400: #fda4af;
+  --color-electric-500: #f43f5e;
+  --color-electric-600: #e11d48;
+  --color-electric-700: #be123c;
+
+  --color-magenta-200: #fff7ed;
+  --color-magenta-300: #ffedd5;
+  --color-magenta-400: #ffe0b2;
+  --color-magenta-500: #ffcc80;
+  --color-magenta-600: #fb923c;
+
+  /* Primary brand — deep coral */
+  --color-primary: #be123c;
+
+  /* Accent — "on air" red */
+  --color-live-400: #ff6b82;
+  --color-live-500: #ff3b5c;
+  --color-live-600: #e01438;
+
+  --radius-4xl: 2rem;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
+  --animate-blob: blob 20s ease-in-out infinite;
+  --animate-blob-slow: blob 30s ease-in-out infinite reverse;
+  --animate-ping-slow: ping-slow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-eq: eq 900ms ease-in-out infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4%, -6%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, 4%) scale(0.94);
+  }
+}
+
+@keyframes ping-slow {
+  75%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Layout metrics — kept here so the header, the page padding and the
+       player bar can never drift out of sync. */
+    --header-h: 4rem; /* 64px  — mobile: main bar only */
+    --header-h-lg: 4.25rem; /* 68px — desktop: main bar only */
+    --player-h: 4rem; /* 64px */
+    --player-h-lg: 4.5rem; /* 72px */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-gray-400 antialiased;
+    /* Subtle ambient wash */
+    background-image:
+      radial-gradient(60rem 40rem at 15% -10%, rgba(244, 63, 94, 0.10), transparent 65%),
+      radial-gradient(50rem 36rem at 95% 0%, rgba(255, 204, 128, 0.07), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-extrabold tracking-tight text-gray-900;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-electric-500);
+    color: white;
+  }
+
+  /* Keyboard focus that stays visible on dark surfaces */
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-900);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-600);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-electric-700);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Custom utilities
+   ========================================================================== */
+
+/* Hexagon masks for presenter avatars */
+@utility hexagon {
+  clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+}
+
+/* Same hexagon rotated 90° — flat top and bottom, points left and right.
+   The 6.7%/93.3% inset keeps the sides regular (√3/2 height) in a square box. */
+@utility hexagon-flat {
+  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%);
+}
+
+/* Page gutter — one place to change the layout width */
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-electric-300) 0%,
+    var(--color-electric-400) 35%,
+    var(--color-magenta-400) 78%,
+    var(--color-magenta-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary CTA — slanted coral → peach, coral dominant */
+@utility cta-gradient {
+  background-image: linear-gradient(
+    to bottom right,
+    #f43f5e 0%,
+    #fb7185 45%,
+    #ffcc80 85%,
+    #ffcc80 100%
+  );
+}
+
+/* Hero wash — deep coral fading to peach toward the bottom right */
+@utility hero-gradient {
+  background-image: linear-gradient(
+    to bottom right,
+    #be123c 0%,
+    #e11d48 25%,
+    #f43f5e 48%,
+    #ffcc80 80%,
+    #ffd8a8 100%
+  );
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-ink-800) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 9%, transparent);
+}
+
+/* Standard content surface */
+@utility card {
+  background-color: color-mix(in oklab, var(--color-ink-800) 82%, transparent);
+  border: 1px solid color-mix(in oklab, white 7%, transparent);
+  border-radius: 1.25rem;
+}
+
+/* Gradient border trick, used for the "featured" cards */
+@utility ring-gradient {
+  position: relative;
+  background-clip: padding-box;
+  border: 1px solid transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--color-electric-500), var(--color-magenta-500));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Horizontal scrollers (shows carousel) without an ugly scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reveal-on-scroll, driven by the v-reveal directive */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Waveform bars for the glass player */
+@keyframes wave-bar {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 40px;
+  }
+}
+@utility wave-bar {
+  animation: wave-bar 1.1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Live "on air" dot */
+@utility live-dot {
+  position: relative;
+  display: inline-flex;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--color-live-500);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background-color: var(--color-live-500);
+    animation: var(--animate-ping-slow);
+  }
+}
+
+/* ==========================================================================
+   Dark-theme surfaces
+   --------------------------------------------------------------------------
+   The markup uses solid `bg-white` for cards, buttons and bars. On the dark
+   canvas those become ink surfaces instead. The *translucent* whites used on
+   the hero (bg-white/10, bg-white/20, border-white/…, text-white) are left
+   alone so the glass treatment still works.
+   ========================================================================== */
+@layer utilities {
+  .bg-white {
+    background-color: var(--color-ink-800);
+  }
+  .bg-white\/60 {
+    background-color: color-mix(in oklab, var(--color-ink-800) 60%, transparent);
+  }
+  .bg-white\/70 {
+    background-color: color-mix(in oklab, var(--color-ink-900) 70%, transparent);
+  }
+  .bg-white\/80 {
+    background-color: color-mix(in oklab, var(--color-ink-900) 80%, transparent);
+  }
+  .bg-white\/90 {
+    background-color: color-mix(in oklab, var(--color-ink-900) 90%, transparent);
+  }
+  .bg-white\/95 {
+    background-color: color-mix(in oklab, var(--color-ink-900) 95%, transparent);
+  }
+  .bg-white\/\[0\.02\] {
+    background-color: color-mix(in oklab, var(--color-ink-600) 8%, transparent);
+  }
+  .hover\:bg-white:hover {
+    background-color: var(--color-ink-700);
+  }
+  .focus\:bg-white:focus {
+    background-color: var(--color-ink-700);
+  }
+}
