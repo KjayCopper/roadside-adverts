@@ -28,6 +28,12 @@ const routes = [
     meta: { title: 'Your account', requiresAuth: true },
   },
   {
+    path: '/campaigns/new',
+    name: 'campaign-new',
+    component: () => import('@/views/NewCampaignView.vue'),
+    meta: { title: 'Create a campaign', requiresAuth: true },
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/',
   },

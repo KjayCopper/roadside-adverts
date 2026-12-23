@@ -1,0 +1,313 @@
+<script setup>
+import { computed, ref } from 'vue'
+
+import AppIcon from '@/components/AppIcon.vue'
+import {
+  advertTypes,
+  durations,
+  formatPrice,
+  frequencies,
+  priceFor,
+} from '@/config/pricing'
+
+const advertType = ref('audio')
+const durationIndex = ref(3)
+const playsPerHour = ref(1)
+const startMode = ref('asap')
+const startDate = ref('')
+
+const needsAudio = computed(() => advertType.value !== 'banner')
+
+const durationLabel = computed(() => durations[durationIndex.value]?.label || '')
+
+const typeLabel = computed(
+  () => advertTypes.find((option) => option.value === advertType.value)?.label || '',
+)
+
+const frequencyLabel = computed(
+  () => `${playsPerHour.value} ${playsPerHour.value === 1 ? 'play' : 'plays'} an hour`,
+)
+
+const total = computed(() =>
+  priceFor({
+    advertType: advertType.value,
+    durationIndex: durationIndex.value,
+    playsPerHour: playsPerHour.value,
+  }),
+)
+
+const description = computed(() => {
+  if (advertType.value === 'banner') return `${typeLabel.value} · ${durationLabel.value}`
+  return `${typeLabel.value} · ${frequencyLabel.value} · ${durationLabel.value}`
+})
+
+function setDuration(index) {
+  durationIndex.value = index
+}
+
+const typeIcons = { audio: 'volume', banner: 'globe', both: 'sparkle' }
+
+const today = new Date()
+const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+const startLabel = computed(() => {
+  if (startMode.value !== 'date') return 'As soon as approved'
+  if (!startDate.value) return 'Pick a date'
+  const date = new Date(`${startDate.value}T12:00:00`)
+  if (Number.isNaN(date.getTime())) return 'Pick a date'
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+})
+</script>
+
+<template>
+  <section class="wrap py-14 lg:py-20">
+    <div class="mx-auto max-w-5xl">
+      <p
+        class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-electric-300 uppercase"
+      >
+        <span class="h-px w-6 cta-gradient" />
+        New campaign
+      </p>
+      <h1 class="text-4xl font-black tracking-tight uppercase sm:text-5xl">
+        Create a <span class="text-gradient">campaign.</span>
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm text-gray-500 sm:text-base">
+        Choose your advert and duration. Your price updates as you pick.
+      </p>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <!-- Left: form -->
+        <form class="space-y-6" @submit.prevent>
+          <!-- Type of advert -->
+          <div class="card p-6 sm:p-8">
+            <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
+              Type of advert
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">Take audio, a banner, or both together.</p>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Type of advert">
+              <button
+                v-for="option in advertTypes"
+                :key="option.value"
+                type="button"
+                role="radio"
+                :aria-checked="advertType === option.value"
+                class="relative flex flex-col items-start rounded-2xl border p-4 text-left transition"
+                :class="
+                  advertType === option.value
+                    ? 'border-electric-400 bg-gray-100'
+                    : 'border-gray-200 hover:border-gray-300'
+                "
+                @click="advertType = option.value"
+              >
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-electric-300"
+                >
+                  <AppIcon :name="typeIcons[option.value]" :size="19" />
+                </span>
+                <span class="mt-3 font-display text-sm font-black tracking-tight text-gray-900">
+                  {{ option.title }}
+                </span>
+                <span
+                  v-if="advertType === option.value"
+                  class="absolute top-3 right-3 flex h-5 w-5 items-center justify-center rounded-full cta-gradient text-white"
+                >
+                  <AppIcon name="check" :size="12" :stroke-width="2.6" />
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Duration -->
+          <div class="card p-6 sm:p-8">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
+                  Duration
+                </h2>
+                <p class="mt-1 text-sm text-gray-500">How long your campaign runs.</p>
+              </div>
+              <span class="font-display text-lg font-black text-gradient">{{ durationLabel }}</span>
+            </div>
+
+            <div class="mt-6">
+              <input
+                v-model.number="durationIndex"
+                type="range"
+                min="0"
+                :max="durations.length - 1"
+                step="1"
+                class="w-full accent-electric-500"
+                aria-label="Campaign duration"
+              />
+              <div class="mt-1 flex justify-between" aria-hidden="true">
+                <span
+                  v-for="(step, i) in durations"
+                  :key="step.days"
+                  class="h-1.5 w-1.5 rounded-full"
+                  :class="i <= durationIndex ? 'bg-electric-500' : 'bg-gray-300'"
+                />
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <button
+                  v-for="(step, i) in durations"
+                  :key="step.days"
+                  type="button"
+                  class="rounded-full border px-2 py-1.5 text-xs font-semibold transition"
+                  :class="
+                    i === durationIndex
+                      ? 'border-electric-400 bg-gray-100 text-gray-900'
+                      : 'border-gray-200 text-gray-400 hover:border-gray-300 hover:text-gray-600'
+                  "
+                  @click="setDuration(i)"
+                >
+                  {{ step.label }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio frequency -->
+          <div v-if="needsAudio" class="card p-6 sm:p-8">
+            <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
+              Plays per hour
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              How often your advert plays in the station breaks.
+            </p>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Plays per hour">
+              <button
+                v-for="count in frequencies"
+                :key="count"
+                type="button"
+                role="radio"
+                :aria-checked="playsPerHour === count"
+                class="flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition"
+                :class="
+                  playsPerHour === count
+                    ? 'border-electric-400 bg-gray-100'
+                    : 'border-gray-200 hover:border-gray-300'
+                "
+                @click="playsPerHour = count"
+              >
+                <span class="font-display text-sm font-black tracking-tight text-gray-900">
+                  {{ count }} {{ count === 1 ? 'play' : 'plays' }}
+                </span>
+                <span class="text-xs text-gray-400">an hour</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Schedule -->
+          <div class="card p-6 sm:p-8">
+            <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
+              Schedule
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              Choose when your campaign should start.
+            </p>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Campaign start">
+              <button
+                type="button"
+                role="radio"
+                :aria-checked="startMode === 'asap'"
+                class="rounded-2xl border px-4 py-3 text-left transition"
+                :class="
+                  startMode === 'asap'
+                    ? 'border-electric-400 bg-gray-100'
+                    : 'border-gray-200 hover:border-gray-300'
+                "
+                @click="startMode = 'asap'"
+              >
+                <span class="block font-display text-sm font-black tracking-tight text-gray-900">
+                  As soon as approved
+                </span>
+                <span class="mt-0.5 block text-xs text-gray-400">Start when the station approves</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                :aria-checked="startMode === 'date'"
+                class="rounded-2xl border px-4 py-3 text-left transition"
+                :class="
+                  startMode === 'date'
+                    ? 'border-electric-400 bg-gray-100'
+                    : 'border-gray-200 hover:border-gray-300'
+                "
+                @click="startMode = 'date'"
+              >
+                <span class="block font-display text-sm font-black tracking-tight text-gray-900">
+                  Pick a start date
+                </span>
+                <span class="mt-0.5 block text-xs text-gray-400">Schedule a set date</span>
+              </button>
+            </div>
+
+            <div v-if="startMode === 'date'" class="mt-5">
+              <label for="start-date" class="text-xs font-bold tracking-[0.18em] text-gray-500 uppercase">
+                Start date
+              </label>
+              <input
+                id="start-date"
+                v-model="startDate"
+                type="date"
+                :min="minDate"
+                class="mt-2 block w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-electric-400"
+              />
+              <p class="mt-2 text-xs leading-relaxed text-gray-400">
+                Your campaign starts on this date if the station approves it in time.
+              </p>
+            </div>
+          </div>
+        </form>
+
+        <!-- Right: pricing -->
+        <aside class="lg:sticky lg:top-24">
+          <div class="ring-gradient rounded-3xl bg-ink-800/95 p-6 shadow-2xl sm:p-8">
+            <p class="text-xs font-bold tracking-[0.18em] text-electric-300 uppercase">
+              Your price
+            </p>
+
+            <p class="mt-4 font-display text-lg font-black tracking-tight text-gray-900">
+              {{ typeLabel }}
+            </p>
+            <p class="mt-1 text-sm text-gray-500">{{ description }}</p>
+
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex items-start justify-between gap-4">
+                <span class="text-gray-400">Type</span>
+                <span class="text-right text-gray-900">{{ typeLabel }}</span>
+              </li>
+              <li v-if="needsAudio" class="flex items-start justify-between gap-4">
+                <span class="text-gray-400">Frequency</span>
+                <span class="text-right text-gray-900">{{ frequencyLabel }}</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <span class="text-gray-400">Duration</span>
+                <span class="text-right text-gray-900">{{ durationLabel }}</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <span class="text-gray-400">Starts</span>
+                <span class="text-right text-gray-900">{{ startLabel }}</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 flex items-end justify-between gap-4 border-t border-gray-200 pt-5">
+              <span class="text-sm font-semibold text-gray-400">Total</span>
+              <span class="font-display text-4xl font-black tracking-tight text-gradient">
+                {{ formatPrice(total) }}
+              </span>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-gray-400">
+              This price covers your whole campaign. The station confirms the final price when it
+              approves your campaign.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</template>
