@@ -5,31 +5,31 @@ import SectionHeading from '@/components/SectionHeading.vue'
 import { site } from '@/config/site'
 
 const heroStats = [
-  { value: '3', label: 'Ad breaks every hour' },
-  { value: '2', label: 'Ways to get seen and heard' },
-  { value: '10', label: 'Audio files per campaign' },
+  { tag: 'Audio adverts', value: '49%', label: 'more ad awareness for brands on radio' },
+  { tag: 'Seen online', value: '21%', label: 'who recall the ad search for the brand online' },
+  { tag: 'Trust', value: '67%', label: 'trust a brand more after a radio ad' },
 ]
 
 const usps = [
   {
     icon: 'volume',
-    title: 'Every hour. Three times.',
-    body: 'Your advert plays at :00, :20 and :40, right next to the music.',
+    title: 'In the station breaks.',
+    body: 'Your advert plays between songs, with the frequency based on the package you choose.',
   },
   {
     icon: 'users',
-    title: 'Listeners and visitors.',
-    body: 'Reach people on air, and everyone who lands on our website.',
+    title: 'Reach more people.',
+    body: 'Get your business in front of Roadside Radio listeners and website visitors.',
   },
   {
     icon: 'shield',
-    title: 'You send it. We check it.',
-    body: 'Our team reviews every campaign, so the station stays quality.',
+    title: 'Simple and straightforward.',
+    body: 'Send us your advert and our team will review it before your campaign goes live.',
   },
   {
     icon: 'sparkle',
-    title: 'One campaign. Both products.',
-    body: 'Run audio and a banner together. One request, one review, one price.',
+    title: 'Audio and banner together.',
+    body: 'Choose one service or combine both to give your business more exposure.',
   },
 ]
 
@@ -39,30 +39,45 @@ const products = [
     icon: 'volume',
     title: 'Audio adverts',
     pitch: 'Be heard. Every hour.',
-    body: 'Your advert plays in the station breaks at :00, :20 and :40 past the hour, right next to the music.',
+    body: 'Your advert plays during our scheduled station breaks. Choose how often your advert is heard each hour.',
     priceLabel: 'From',
     price: site.pricing.audioFrom,
+    priceNote: 'a month',
     points: [
-      'Up to 10 audio files for one campaign',
-      'You pick the start date, end date and play rate',
-      'We check there is room in the schedule',
+      'Your advert played throughout the day',
+      'Choose how often your advert plays',
+      'Reach Roadside Radio listeners',
     ],
-    bestFor: 'Businesses, VTCs, convoys, events and creators.',
+  },
+  {
+    key: 'combo',
+    icon: 'sparkle',
+    title: 'Audio + banner',
+    pitch: 'Be heard. Be seen.',
+    body: 'Get heard and seen with audio advertising on Roadside Radio and a banner on our website.',
+    priceLabel: 'From',
+    price: site.pricing.comboFrom,
+    priceNote: 'a month',
+    points: [
+      'Get your business heard and seen',
+      'Advertise on radio and website',
+      'Reach more potential customers',
+    ],
   },
   {
     key: 'banner',
     icon: 'globe',
     title: 'Website banners',
     pitch: 'Be seen. Every visit.',
-    body: 'Your banner shows on the Roadside Radio homepage carousel while your campaign is active.',
+    body: 'Your banner appears on the Roadside Radio website, giving you visibility to website visitors.',
     priceLabel: 'From',
     price: site.pricing.bannerFrom,
+    priceNote: 'a month',
     points: [
-      'Upload a ready-made image and add your link',
-      'Shows only while your campaign is active',
-      'More than one banner is welcome in a campaign',
+      'Your banner displayed on our website',
+      'Keep your business visible',
+      'Reach website visitors',
     ],
-    bestFor: 'Businesses, Discord servers, communities and events.',
   },
 ]
 
@@ -70,68 +85,54 @@ const steps = [
   {
     icon: 'users',
     title: 'Create an account',
-    body: 'Sign up with your contact details. This is where you send campaigns and follow them.',
+    body: 'Sign up and log in. This is where you build and submit your campaigns.',
   },
   {
     icon: 'ticket',
     title: 'Pick your products',
-    body: 'Choose audio, a banner or both. Set your dates and play rate, then upload your files.',
+    body: 'Choose audio, a banner or both. You see the price as you choose. Add your dates, play rate and advert.',
   },
   {
     icon: 'shield',
     title: 'We check it',
-    body: 'The station team reviews your campaign and files. You see the answer in your account.',
+    body: 'Our team reviews your advert. We will tell you if anything needs to change.',
   },
   {
     icon: 'check',
-    title: 'Approve and pay',
-    body: 'We set the price after approval. You pay, and your campaign is locked in.',
+    title: 'Pay after approval',
+    body: 'Once approved, we email you a secure SumUp payment link. Your campaign is locked in when payment arrives.',
   },
   {
     icon: 'radio-tower',
     title: 'Go live',
-    body: 'On your start date your advert goes live. You can watch its status in your account.',
+    body: 'Once we receive your payment, your advert goes live on your start date.',
   },
-]
-
-const audioSpecs = [
-  'MP3, AAC, M4A, WAV, FLAC, OGG or WMA files',
-  'Up to 10 files per campaign, each up to 100 MB',
-  'Plays at :00, :20 and :40 past the hour',
-  'We check schedule space when we approve it',
-]
-
-const bannerSpecs = [
-  'JPG, PNG, WebP or GIF image, up to 10 MB',
-  'Add a link and a short text description',
-  'Shows on the Roadside Radio homepage carousel',
-  'Send more than one banner for one campaign',
 ]
 
 const faqs = [
   {
-    q: 'Who can advertise?',
-    a: 'Anyone with something to say. Local businesses, online communities, TruckersMP and HaulMP groups, Farming Simulator groups, VTCs, Discord servers, streamers and event organisers.',
-  },
-  {
-    q: 'How much does it cost?',
-    a: 'Starting prices are shown on this page. The final price depends on your products, dates and play rate. The station confirms the price when it approves your campaign.',
-  },
-  {
-    q: 'Do I need an advert made already?',
-    a: 'Yes. For audio, send finished audio files that are ready to play. For banners, send a finished image. The station can tell you what works best before you start.',
-  },
-  {
-    q: 'Can I have audio and a banner in one campaign?',
-    a: 'Yes. One campaign can carry audio adverts, website banners or both.',
-  },
-  {
-    q: 'What happens if my campaign is declined?',
-    a: 'You can edit the campaign and send it again. The station note tells you why it was declined.',
-  },
-  {
     q: 'How do I pay?',
-    a: 'The station confirms the price after it approves your campaign, then tells you how to pay.',
+    a: "Once your campaign has been approved, you'll receive an email confirming the price and prompting you to pay securely through our third-party payment provider, SumUp. Your campaign will not go live until payment has been received.",
+  },
+  {
+    q: 'Do I need to provide my own advert?',
+    a: "No. If you already have an advert, you can submit it for review. If you need us to create one, get in touch and we'll provide a quote based on what you need.",
+  },
+  {
+    q: 'How long does it take for my advert to go live?',
+    a: "Once we've received your submission, our team will review it and confirm the details. Your campaign will go live once it has been approved and payment has been received.",
+  },
+  {
+    q: 'Can I choose how often my advert plays?',
+    a: 'Yes. We offer different advertising packages that determine how many times your advert plays each hour. You can choose the frequency that suits your campaign.',
+  },
+  {
+    q: 'Can I advertise on the website as well as the radio?',
+    a: 'Absolutely! You can choose audio advertising, website banner advertising, or combine both to give your business more exposure.',
+  },
+  {
+    q: 'Can my advert be rejected?',
+    a: "Yes. All submissions are reviewed before approval. If your advert doesn't meet our requirements, we'll let you know if changes are needed. We reserve the right to decline advertising that isn't suitable for the station.",
   },
 ]
 
@@ -208,7 +209,7 @@ const faqs = [
                     <p class="font-display text-xl leading-tight font-black tracking-tight text-gray-900 uppercase">Audio adverts</p>
                   </div>
                   <div class="shrink-0 text-right">
-                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">From</p>
+                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Starting from</p>
                     <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.audioFrom }}</p>
                   </div>
                 </div>
@@ -218,8 +219,18 @@ const faqs = [
                     <p class="font-display text-xl leading-tight font-black tracking-tight text-gray-900 uppercase">Website banners</p>
                   </div>
                   <div class="shrink-0 text-right">
-                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">From</p>
+                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Starting from</p>
                     <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.bannerFrom }}</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-4">
+                  <div>
+                    <p class="font-display text-[11px] font-black tracking-[0.2em] text-live-400 uppercase">03</p>
+                    <p class="font-display text-xl leading-tight font-black tracking-tight text-gray-900 uppercase">Both together</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Starting from</p>
+                    <p class="font-display text-3xl leading-none font-black text-gradient">{{ site.pricing.comboFrom }}</p>
                   </div>
                 </div>
               </div>
@@ -235,13 +246,17 @@ const faqs = [
       >
         <dl class="wrap grid grid-cols-3 divide-x divide-white/20 py-5 text-white">
           <div v-for="stat in heroStats" :key="stat.label" class="px-4 first:pl-0 last:pr-0 sm:px-8">
-            <dt class="sr-only">{{ stat.label }}</dt>
-            <dd class="font-display text-3xl leading-none font-black sm:text-4xl">{{ stat.value }}</dd>
+            <dt class="sr-only">{{ stat.tag }}: {{ stat.label }}</dt>
+            <dd class="mb-1.5 text-[10px] font-black tracking-[0.18em] text-white/70 uppercase">{{ stat.tag }}</dd>
+            <dd class="font-display text-3xl leading-none font-black sm:text-4xl">
+              {{ stat.value }}<span class="align-super text-base sm:text-lg">*</span>
+            </dd>
             <dd class="mt-1.5 text-[11px] leading-snug font-bold tracking-wide text-white/85 uppercase sm:text-xs">
               {{ stat.label }}
             </dd>
           </div>
         </dl>
+
       </div>
     </section>
 
@@ -259,8 +274,9 @@ const faqs = [
             <span class="text-gradient">We do the rest.</span>
           </h2>
           <p class="mt-5 max-w-md text-sm leading-relaxed text-gray-500 sm:text-base">
-            No fuss. No long contracts. You send us your advert, we check it, set the price and put it live.
-            This is advertising made simple.
+            No fuss. No long contracts. Already have an advert? Send it over and we'll review it before
+            getting your campaign live. Need us to create one? Get in touch and we'll put together a quote.
+            Advertising made simple.
           </p>
         </div>
 
@@ -281,32 +297,40 @@ const faqs = [
       </div>
     </section>
 
-    <!-- Two products with pricing -->
+    <!-- Products with pricing -->
     <section id="products" class="border-y border-gray-200 bg-ink-800/30 py-16 lg:py-24">
       <div class="wrap">
         <div class="mx-auto max-w-3xl text-center">
           <p class="mb-3 text-xs font-semibold tracking-[0.18em] text-electric-300 uppercase">
-            Two products. Zero guesswork.
+            One product or both. Zero guesswork.
           </p>
           <h2 class="text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl lg:text-6xl">
             Pick your reach.<br />
             <span class="text-gradient">Get your price.</span>
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">
-            Two products. Clear starting prices. Take one, or take both.
+            Clear starting prices. Take one, or take both together.
           </p>
         </div>
 
-        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
           <article
             v-for="(item, i) in products"
             :key="item.key"
             v-reveal="{ delay: i * 120 }"
             class="group relative flex flex-col overflow-hidden rounded-3xl ring-gradient bg-ink-800/85 p-7 transition duration-300 hover:-translate-y-1 sm:p-9"
+            :class="item.key === 'combo' ? 'z-10 shadow-[0_0_55px_-12px_rgba(244,63,94,0.65)] lg:scale-[1.05]' : ''"
           >
+            <p
+              v-if="item.key === 'combo'"
+              class="absolute top-0 right-0 z-10 rounded-bl-2xl cta-gradient px-4 py-2 font-display text-[11px] font-black tracking-[0.18em] text-white uppercase shadow-lg"
+            >
+              Most popular
+            </p>
+
             <div
               class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full blur-[90px] transition group-hover:scale-110"
-              :class="item.key === 'audio' ? 'bg-electric-600/25' : 'bg-magenta-600/20'"
+              :class="item.key === 'audio' ? 'bg-electric-600/25' : item.key === 'banner' ? 'bg-magenta-600/20' : 'bg-live-600/35'"
               aria-hidden="true"
             />
 
@@ -322,11 +346,13 @@ const faqs = [
             <p class="relative mt-1 font-display text-xl font-black tracking-tight text-gradient uppercase">{{ item.pitch }}</p>
             <p class="relative mt-4 text-sm leading-relaxed text-gray-500 sm:text-base">{{ item.body }}</p>
 
-            <!-- Starting price -->
-            <div class="relative mt-6 flex items-end gap-3 rounded-2xl border border-gray-200 bg-ink-900/60 px-5 py-4">
-              <span class="pb-1.5 text-xs font-bold tracking-widest text-gray-400 uppercase">{{ item.priceLabel }}</span>
-              <span class="font-display text-5xl leading-none font-black text-gradient sm:text-6xl">{{ item.price }}</span>
-              <span class="pb-1.5 text-xs text-gray-400">starting price</span>
+            <!-- Price -->
+            <div class="relative mt-6 rounded-2xl border border-gray-200 bg-ink-900/60 px-5 py-4">
+              <div class="flex items-end gap-3">
+                <span class="pb-1.5 text-xs font-bold tracking-widest text-gray-400 uppercase">{{ item.priceLabel }}</span>
+                <span class="font-display text-5xl leading-none font-black text-gradient sm:text-6xl">{{ item.price }}</span>
+                <span class="pb-1.5 text-xs text-gray-400">{{ item.priceNote }}</span>
+              </div>
             </div>
 
             <ul class="relative mt-6 space-y-3">
@@ -341,41 +367,9 @@ const faqs = [
                 {{ point }}
               </li>
             </ul>
-
-            <p class="relative mt-7 border-t border-gray-200 pt-5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-              {{ item.bestFor }}
-            </p>
           </article>
         </div>
 
-        <p class="mt-5 text-center text-xs text-gray-400">
-          Starting prices are still being confirmed. Email us for a quote and we will sort you out.
-        </p>
-
-        <!-- Both together -->
-        <div
-          v-reveal
-          class="relative mt-8 overflow-hidden rounded-3xl border border-electric-500/30 bg-gradient-to-r from-electric-600/20 via-ink-800 to-magenta-600/15 p-7 sm:p-9"
-        >
-          <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div class="max-w-2xl">
-              <p class="text-xs font-black tracking-widest text-magenta-400 uppercase">Want both?</p>
-              <h3 class="mt-2 font-display text-2xl font-black tracking-tight text-gray-900 uppercase sm:text-4xl">
-                We will sort you a deal.
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-gray-500 sm:text-base">
-                Use audio and a banner in one campaign. Tell listeners on air, and show visitors on the site. One request, one review, one price.
-              </p>
-            </div>
-            <a
-              :href="`mailto:${site.contact.email}`"
-              class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-sm font-black tracking-wide text-gray-900 uppercase transition hover:bg-gray-100"
-            >
-              <AppIcon name="mail" :size="17" class="text-electric-300" />
-              Ask for a quote
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -384,7 +378,7 @@ const faqs = [
       <SectionHeading
         eyebrow="The process"
         title="From idea to on air in 5 steps"
-        description="You can see where your campaign is at every stage."
+        description="Log in, pick your products and see your price. We check it, then you pay and go live."
       />
 
       <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -404,74 +398,35 @@ const faqs = [
           <p class="mt-2 text-sm leading-relaxed text-gray-500">{{ step.body }}</p>
         </li>
       </ol>
-    </section>
 
-    <!-- What you need -->
-    <section class="wrap pb-16 lg:pb-24">
-      <SectionHeading
-        eyebrow="What you need"
-        title="The files and details"
-        description="Have these ready before you send a campaign."
-      />
-
-      <div class="mt-10 grid gap-5 lg:grid-cols-2">
-        <div v-reveal class="card p-7">
-          <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 text-electric-300">
-              <AppIcon name="headphones" :size="20" />
-            </span>
-            <h3 class="font-display text-xl font-bold text-gray-900">Audio advert files</h3>
-          </div>
-          <ul class="mt-5 space-y-3">
-            <li v-for="item in audioSpecs" :key="item" class="flex items-start gap-2.5 text-sm text-gray-500">
-              <AppIcon name="check" :size="16" class="mt-0.5 shrink-0 text-electric-400" />
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-
-        <div v-reveal="{ delay: 100 }" class="card p-7">
-          <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 text-magenta-400">
-              <AppIcon name="newspaper" :size="20" />
-            </span>
-            <h3 class="font-display text-xl font-bold text-gray-900">Website banner files</h3>
-          </div>
-          <ul class="mt-5 space-y-3">
-            <li v-for="item in bannerSpecs" :key="item" class="flex items-start gap-2.5 text-sm text-gray-500">
-              <AppIcon name="check" :size="16" class="mt-0.5 shrink-0 text-magenta-400" />
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-      </div>
+      <p class="mt-6 text-sm text-gray-500">
+        Need us to make your audio advert? Get in touch and we will give you a quote.
+      </p>
     </section>
 
     <!-- FAQ -->
     <section class="wrap pb-16 lg:pb-24">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <SectionHeading
-          eyebrow="Questions"
-          title="Advert FAQ"
-          description="The things people ask us most often."
-        />
+      <SectionHeading
+        eyebrow="Questions"
+        title="Advert FAQ"
+        description="The things people ask us most often."
+      />
 
-        <ul class="divide-y divide-gray-200">
-          <li v-for="faq in faqs" :key="faq.q">
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <span class="font-display text-base font-bold text-gray-900">{{ faq.q }}</span>
-                <AppIcon
-                  name="chevron-down"
-                  :size="18"
-                  class="shrink-0 text-gray-400 transition-transform group-open:rotate-180"
-                />
-              </summary>
-              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-500">{{ faq.a }}</p>
-            </details>
-          </li>
-        </ul>
-      </div>
+      <ul class="mt-8 divide-y divide-gray-200">
+        <li v-for="faq in faqs" :key="faq.q">
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <span class="font-display text-base font-bold text-gray-900">{{ faq.q }}</span>
+              <AppIcon
+                name="chevron-down"
+                :size="18"
+                class="shrink-0 text-gray-400 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-500">{{ faq.a }}</p>
+          </details>
+        </li>
+      </ul>
     </section>
 
     <!-- Final call to action -->
@@ -501,5 +456,10 @@ const faqs = [
         </div>
       </div>
     </section>
+
+    <!-- Source note -->
+    <p class="wrap pt-6 pb-2 text-center text-[11px] leading-relaxed text-gray-500">
+      * Sources: Radiocentre Radiogauge (over 800 campaigns), Radiocentre Big Audio Datamine and RTL study via Radiocentre.
+    </p>
   </div>
 </template>

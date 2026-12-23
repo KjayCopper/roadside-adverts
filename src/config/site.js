@@ -11,9 +11,10 @@ export const site = {
   contact: {
     email: 'hello@roadsideradio.co.uk',
   },
-  // Starting prices. Change these when the prices are decided.
+  // Starting prices in pounds per month. Change prices here and the page follows.
   pricing: {
-    audioFrom: '£TBC',
-    bannerFrom: '£TBC',
+    audioFrom: '£5',
+    bannerFrom: '£3',
+    comboFrom: '£7',
   },
 }
