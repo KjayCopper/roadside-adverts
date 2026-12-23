@@ -1,7 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 
 import AppIcon from '@/components/AppIcon.vue'
+import { uploadCustomerFile } from '@/services/campaigns'
 import {
   advertTypes,
   durations,
@@ -17,6 +18,7 @@ const startMode = ref('asap')
 const startDate = ref('')
 
 const needsAudio = computed(() => advertType.value !== 'banner')
+const needsImage = computed(() => advertType.value !== 'audio')
 
 const durationLabel = computed(() => durations[durationIndex.value]?.label || '')
 
@@ -57,6 +59,66 @@ const startLabel = computed(() => {
   if (Number.isNaN(date.getTime())) return 'Pick a date'
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 })
+
+/* --- Advert file uploads --------------------------------------------------- */
+
+const uploadRules = {
+  image: {
+    accept: '.jpg,.jpeg,.png,.webp,.gif',
+    allowed: ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
+    typeError: 'Choose a JPG, PNG, WebP or GIF image.',
+    sizeLimit: 10 * 1024 * 1024,
+    sizeError: 'The image file is too big. Maximum is 10 MB.',
+  },
+  audio: {
+    accept: '.mp3,.mp2,.mpga,.m4a,.aac,.flac,.ogg,.oga,.opus,.wav,.aiff,.aif,.weba',
+    allowed: [
+      '.mp3', '.mp2', '.mpga', '.m4a', '.aac', '.flac',
+      '.ogg', '.oga', '.opus', '.wav', '.aiff', '.aif', '.weba',
+    ],
+    typeError: 'Choose an MP3, WAV, M4A or AAC audio file.',
+    sizeLimit: 100 * 1024 * 1024,
+    sizeError: 'The audio file is too big. Maximum is 100 MB.',
+  },
+}
+
+const uploads = reactive({
+  image: { busy: false, error: '', fileName: '', originalName: '' },
+  audio: { busy: false, error: '', fileName: '', originalName: '' },
+})
+
+async function handleUpload(kind, event) {
+  const input = event.target
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+
+  const rules = uploadRules[kind]
+  const state = uploads[kind]
+  state.error = ''
+
+  const dot = file.name.lastIndexOf('.')
+  const extension = dot >= 0 ? file.name.slice(dot).toLowerCase() : ''
+  if (!rules.allowed.includes(extension)) {
+    state.error = rules.typeError
+    return
+  }
+  if (file.size > rules.sizeLimit) {
+    state.error = rules.sizeError
+    return
+  }
+
+  state.busy = true
+  try {
+    const data = await uploadCustomerFile(kind, file)
+    state.fileName = data.upload?.fileName || file.name
+    state.originalName = file.name
+  } catch (err) {
+    state.error = err?.message || 'Upload failed. Please try again.'
+  } finally {
+    state.busy = false
+  }
+}
 </script>
 
 <template>
@@ -196,6 +258,109 @@ const startLabel = computed(() => {
                 </span>
                 <span class="text-xs text-gray-400">an hour</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Uploads -->
+          <div class="card p-6 sm:p-8">
+            <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
+              Upload your advert
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              Send your file now. It stays in your pending folder until the station approves it.
+            </p>
+
+            <div
+              class="mt-5 grid gap-3"
+              :class="needsAudio && needsImage ? 'sm:grid-cols-2' : ''"
+            >
+              <!-- Image upload box -->
+              <div v-if="needsImage" class="rounded-2xl border border-gray-200 p-4">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-electric-300">
+                  <AppIcon name="image" :size="19" />
+                </span>
+                <h3 class="mt-3 font-display text-sm font-black tracking-tight text-gray-900">
+                  Upload image
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-gray-500">
+                  JPG, PNG, WebP or GIF, up to 10 MB.
+                </p>
+
+                <div class="mt-4">
+                  <label
+                    class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-300 px-4 py-2.5 font-display text-xs font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
+                    :class="uploads.image.busy && 'pointer-events-none opacity-50'"
+                  >
+                    <AppIcon name="upload" :size="15" />
+                    {{ uploads.image.busy ? 'Uploading...' : uploads.image.fileName ? 'Replace image' : 'Choose image' }}
+                    <input
+                      type="file"
+                      class="sr-only"
+                      :accept="uploadRules.image.accept"
+                      :disabled="uploads.image.busy"
+                      @change="handleUpload('image', $event)"
+                    />
+                  </label>
+
+                  <p
+                    v-if="uploads.image.fileName && !uploads.image.error"
+                    class="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-electric-300"
+                  >
+                    <AppIcon name="check" :size="14" class="mt-0.5 shrink-0" />
+                    <span class="break-all">{{ uploads.image.originalName }}</span>
+                  </p>
+                  <p
+                    v-if="uploads.image.error"
+                    class="mt-3 text-xs leading-relaxed text-live-400"
+                  >
+                    {{ uploads.image.error }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Audio upload box -->
+              <div v-if="needsAudio" class="rounded-2xl border border-gray-200 p-4">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-electric-300">
+                  <AppIcon name="music" :size="19" />
+                </span>
+                <h3 class="mt-3 font-display text-sm font-black tracking-tight text-gray-900">
+                  Upload audio
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-gray-500">
+                  MP3, WAV, M4A or AAC, up to 100 MB.
+                </p>
+
+                <div class="mt-4">
+                  <label
+                    class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-300 px-4 py-2.5 font-display text-xs font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
+                    :class="uploads.audio.busy && 'pointer-events-none opacity-50'"
+                  >
+                    <AppIcon name="upload" :size="15" />
+                    {{ uploads.audio.busy ? 'Uploading...' : uploads.audio.fileName ? 'Replace audio' : 'Choose audio' }}
+                    <input
+                      type="file"
+                      class="sr-only"
+                      :accept="uploadRules.audio.accept"
+                      :disabled="uploads.audio.busy"
+                      @change="handleUpload('audio', $event)"
+                    />
+                  </label>
+
+                  <p
+                    v-if="uploads.audio.fileName && !uploads.audio.error"
+                    class="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-electric-300"
+                  >
+                    <AppIcon name="check" :size="14" class="mt-0.5 shrink-0" />
+                    <span class="break-all">{{ uploads.audio.originalName }}</span>
+                  </p>
+                  <p
+                    v-if="uploads.audio.error"
+                    class="mt-3 text-xs leading-relaxed text-live-400"
+                  >
+                    {{ uploads.audio.error }}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
