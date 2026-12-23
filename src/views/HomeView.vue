@@ -174,13 +174,13 @@ const faqs = [
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                :href="`mailto:${site.contact.email}`"
+              <RouterLink
+                to="/register"
                 class="inline-flex items-center gap-2 rounded-full cta-gradient px-8 py-4 font-display text-base font-black tracking-wide text-white uppercase shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110"
               >
-                <AppIcon name="mail" :size="18" />
+                <AppIcon name="arrow-right" :size="18" />
                 Get started
-              </a>
+              </RouterLink>
               <a
                 href="#products"
                 class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-4 font-display text-sm font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
@@ -191,7 +191,10 @@ const faqs = [
             </div>
 
             <p class="mt-4 text-xs text-gray-400">
-              Online accounts and applications are coming soon. Email us and we will get you started.
+              Already have an account?
+              <RouterLink to="/login" class="font-semibold text-electric-300 hover:text-gray-900">
+                Log in
+              </RouterLink>
             </p>
           </div>
 
@@ -452,7 +455,12 @@ const faqs = [
             <AppIcon name="mail" :size="18" />
             {{ site.contact.email }}
           </a>
-          <p class="mt-5 text-xs text-white/75">Online accounts and applications are coming soon.</p>
+          <p class="mt-5 text-xs text-white/75">
+            New here?
+            <RouterLink to="/register" class="font-semibold text-white underline underline-offset-2 hover:text-white/80">
+              Create an account
+            </RouterLink>
+          </p>
         </div>
       </div>
     </section>

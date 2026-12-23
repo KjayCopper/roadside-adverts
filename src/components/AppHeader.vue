@@ -1,6 +1,18 @@
 <script setup>
-import { site } from '@/config/site'
+import { useRouter } from 'vue-router'
+
+import { authUser, signOut } from '@/services/auth'
 import StationLogo from './StationLogo.vue'
+
+const router = useRouter()
+
+async function handleSignOut() {
+  try {
+    await signOut()
+  } finally {
+    await router.push('/')
+  }
+}
 </script>
 
 <template>
@@ -15,12 +27,37 @@ import StationLogo from './StationLogo.vue'
           </span>
         </RouterLink>
 
-        <a
-          :href="`mailto:${site.contact.email}`"
-          class="inline-flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-gray-300 hover:bg-gray-100"
-        >
-          Contact us
-        </a>
+        <nav class="flex items-center gap-2 sm:gap-3" aria-label="Account">
+          <template v-if="authUser">
+            <RouterLink
+              to="/account"
+              class="inline-flex items-center gap-2 rounded-full cta-gradient px-4 py-2 text-sm font-black text-white transition hover:brightness-110"
+            >
+              My account
+            </RouterLink>
+            <button
+              type="button"
+              class="inline-flex items-center rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-gray-300 hover:bg-gray-100"
+              @click="handleSignOut"
+            >
+              Log out
+            </button>
+          </template>
+          <template v-else>
+            <RouterLink
+              to="/login"
+              class="inline-flex items-center rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-gray-300 hover:bg-gray-100"
+            >
+              Log in
+            </RouterLink>
+            <RouterLink
+              to="/register"
+              class="inline-flex items-center rounded-full cta-gradient px-4 py-2 text-sm font-black text-white transition hover:brightness-110"
+            >
+              Get started
+            </RouterLink>
+          </template>
+        </nav>
       </div>
     </div>
 
