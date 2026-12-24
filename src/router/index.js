@@ -34,6 +34,12 @@ const routes = [
     meta: { title: 'Invoices', requiresAuth: true },
   },
   {
+    path: '/invoices/:slug',
+    name: 'invoice-view',
+    component: () => import('@/views/InvoiceDetailView.vue'),
+    meta: { title: 'Invoice', requiresAuth: true },
+  },
+  {
     path: '/campaigns/new',
     name: 'campaign-new',
     component: () => import('@/views/NewCampaignView.vue'),

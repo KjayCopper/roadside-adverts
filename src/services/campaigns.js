@@ -20,6 +20,17 @@ export async function listInvoices() {
   return api('/api/adverts/invoices')
 }
 
+/** One invoice with its breakdown. */
+export async function getInvoice(slug) {
+  return api(`/api/adverts/invoices/${encodeURIComponent(slug)}`)
+}
+
+/** PDF address for one invoice. download=true sends it as a file. */
+export function invoicePdfUrl(slug, { download = false } = {}) {
+  const base = `${apiBaseUrl}/api/adverts/invoices/${encodeURIComponent(slug)}/pdf`
+  return download ? `${base}?download=1` : base
+}
+
 /** Create a SumUp checkout for one unpaid invoice and return its page URL. */
 export async function payInvoice(slug) {
   const data = await api(`/api/adverts/invoices/${encodeURIComponent(slug)}/pay`, {
