@@ -7,6 +7,14 @@ export async function listCampaigns() {
   return api('/api/adverts/campaigns')
 }
 
+/** Submit a new campaign for approval. */
+export async function createCampaign(payload) {
+  return api('/api/adverts/campaigns', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 /** Upload a customer file to the BOP pending folder. kind: 'image' | 'audio'. */
 export async function uploadCustomerFile(kind, file) {
   const form = new FormData()

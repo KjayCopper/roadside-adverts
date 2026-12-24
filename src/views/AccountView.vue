@@ -1,14 +1,16 @@
 <script setup>
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import AppIcon from '@/components/AppIcon.vue'
 import { site } from '@/config/site'
 import { authUser, signOut } from '@/services/auth'
 import { listCampaigns } from '@/services/campaigns'
 
+const route = useRoute()
 const router = useRouter()
 const pending = ref(false)
+const submitted = computed(() => route.query.submitted === '1')
 
 const total = ref(null)
 const loading = ref(true)
@@ -51,6 +53,18 @@ async function handleSignOut() {
       <p class="mt-4 text-sm text-gray-500 sm:text-base">
         You are logged in as <span class="text-gray-900">{{ authUser?.email }}</span>.
       </p>
+
+      <div
+        v-if="submitted"
+        class="mt-6 flex items-start gap-3 rounded-2xl border border-electric-400/40 bg-gray-100 p-4 text-sm leading-relaxed text-gray-900"
+        role="status"
+      >
+        <AppIcon name="check" :size="18" class="mt-0.5 shrink-0 text-electric-300" />
+        <span>
+          Your campaign has been submitted. The station will review it and email you with the
+          decision.
+        </span>
+      </div>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         <!-- Campaign count -->

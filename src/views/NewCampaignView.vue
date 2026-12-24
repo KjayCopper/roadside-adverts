@@ -1,8 +1,9 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import AppIcon from '@/components/AppIcon.vue'
-import { uploadCustomerFile } from '@/services/campaigns'
+import { createCampaign, uploadCustomerFile } from '@/services/campaigns'
 import {
   advertTypes,
   durations,
@@ -10,6 +11,12 @@ import {
   frequencies,
   priceFor,
 } from '@/config/pricing'
+
+const router = useRouter()
+
+const campaignName = ref('')
+const submitting = ref(false)
+const submitError = ref('')
 
 const advertType = ref('audio')
 const durationIndex = ref(3)
@@ -119,6 +126,61 @@ async function handleUpload(kind, event) {
     state.busy = false
   }
 }
+
+/* --- Submit ---------------------------------------------------------------- */
+
+const advertTypePayload = { audio: 'audio', banner: 'image', both: 'both' }
+
+async function submitCampaign() {
+  submitError.value = ''
+
+  const name = campaignName.value.trim()
+  if (!name) {
+    submitError.value = 'Enter a campaign name.'
+    return
+  }
+  if (uploads.audio.busy || uploads.image.busy) {
+    submitError.value = 'Wait for the upload to finish.'
+    return
+  }
+  if (needsAudio.value && !uploads.audio.fileName) {
+    submitError.value = 'Upload your audio advert first.'
+    return
+  }
+  if (needsImage.value && !uploads.image.fileName) {
+    submitError.value = 'Upload your banner image first.'
+    return
+  }
+  if (startMode.value === 'date') {
+    if (!startDate.value) {
+      submitError.value = 'Pick a start date.'
+      return
+    }
+    if (startDate.value < minDate) {
+      submitError.value = 'Start date cannot be in the past.'
+      return
+    }
+  }
+
+  submitting.value = true
+  try {
+    await createCampaign({
+      name,
+      advertType: advertTypePayload[advertType.value],
+      durationDays: durations[durationIndex.value].days,
+      playsPerHour: needsAudio.value ? playsPerHour.value : null,
+      startMode: startMode.value,
+      startDate: startMode.value === 'date' ? startDate.value : null,
+      audioFile: needsAudio.value ? uploads.audio.fileName : null,
+      imageFile: needsImage.value ? uploads.image.fileName : null,
+    })
+    await router.push({ path: '/account', query: { submitted: '1' } })
+  } catch (err) {
+    submitError.value = err?.message || 'Could not submit your campaign. Please try again.'
+  } finally {
+    submitting.value = false
+  }
+}
 </script>
 
 <template>
@@ -139,7 +201,28 @@ async function handleUpload(kind, event) {
 
       <div class="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
         <!-- Left: form -->
-        <form class="space-y-6" @submit.prevent>
+        <form class="space-y-6" @submit.prevent="submitCampaign">
+          <!-- Campaign name -->
+          <div class="card p-6 sm:p-8">
+            <label
+              for="campaign-name"
+              class="font-display text-lg font-black tracking-tight text-gray-900"
+            >
+              Campaign name
+            </label>
+            <p class="mt-1 text-sm text-gray-500">
+              A short name so you and the station can tell it apart.
+            </p>
+            <input
+              id="campaign-name"
+              v-model="campaignName"
+              type="text"
+              maxlength="160"
+              placeholder="For example: Spring sale"
+              class="mt-4 block w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-electric-400"
+            />
+          </div>
+
           <!-- Type of advert -->
           <div class="card p-6 sm:p-8">
             <h2 class="font-display text-lg font-black tracking-tight text-gray-900">
@@ -469,6 +552,19 @@ async function handleUpload(kind, event) {
             <p class="mt-4 text-xs leading-relaxed text-gray-400">
               This price covers your whole campaign. The station confirms the final price when it
               approves your campaign.
+            </p>
+
+            <button
+              type="button"
+              :disabled="submitting"
+              class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full cta-gradient px-6 py-4 font-display text-sm font-black tracking-wide text-white uppercase shadow-[0_10px_40px_-10px_rgba(244,63,94,0.7)] transition hover:brightness-110 disabled:opacity-60"
+              @click="submitCampaign"
+            >
+              <AppIcon :name="submitting ? 'loader' : 'arrow-right'" :size="16" />
+              {{ submitting ? 'Submitting...' : 'Submit campaign' }}
+            </button>
+            <p v-if="submitError" class="mt-3 text-xs leading-relaxed text-live-400">
+              {{ submitError }}
             </p>
           </div>
         </aside>
