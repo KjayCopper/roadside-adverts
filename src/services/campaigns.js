@@ -15,12 +15,6 @@ export async function createCampaign(payload) {
   })
 }
 
-/** Ask BOP to check SumUp status now (used when the customer returns from payment). */
-export async function checkPaymentStatus(slug) {
-  if (!slug) return { ok: true }
-  return api(`/api/adverts/pay/${encodeURIComponent(slug)}/status`)
-}
-
 /** Upload a customer file to the BOP pending folder. kind: 'image' | 'audio'. */
 export async function uploadCustomerFile(kind, file) {
   const form = new FormData()
