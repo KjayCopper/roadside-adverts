@@ -15,6 +15,20 @@ export async function createCampaign(payload) {
   })
 }
 
+/** The signed-in customer's invoices. */
+export async function listInvoices() {
+  return api('/api/adverts/invoices')
+}
+
+/** Create a SumUp checkout for one unpaid invoice and return its page URL. */
+export async function payInvoice(slug) {
+  const data = await api(`/api/adverts/invoices/${encodeURIComponent(slug)}/pay`, {
+    method: 'POST',
+  })
+  if (!data?.url) throw new Error('Could not start payment.')
+  return data.url
+}
+
 /** Upload a customer file to the BOP pending folder. kind: 'image' | 'audio'. */
 export async function uploadCustomerFile(kind, file) {
   const form = new FormData()
