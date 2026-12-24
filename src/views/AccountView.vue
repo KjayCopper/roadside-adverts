@@ -5,18 +5,27 @@ import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import { site } from '@/config/site'
 import { authUser, signOut } from '@/services/auth'
-import { listCampaigns } from '@/services/campaigns'
+import { checkPaymentStatus, listCampaigns } from '@/services/campaigns'
 
 const route = useRoute()
 const router = useRouter()
 const pending = ref(false)
 const submitted = computed(() => route.query.submitted === '1')
+const paymentReturned = computed(() => route.query.payment === 'returned')
+const returnedCampaign = computed(() =>
+  typeof route.query.campaign === 'string' ? route.query.campaign : '',
+)
 
 const total = ref(null)
 const loading = ref(true)
 const loadError = ref('')
 
 onMounted(async () => {
+  if (paymentReturned.value && returnedCampaign.value) {
+    checkPaymentStatus(returnedCampaign.value).catch(() => {
+      /* the background check will still pick the payment up */
+    })
+  }
   try {
     const data = await listCampaigns()
     total.value = Number(data.total) || 0
@@ -63,6 +72,18 @@ async function handleSignOut() {
         <span>
           Your campaign has been submitted. The station will review it and email you with the
           decision.
+        </span>
+      </div>
+
+      <div
+        v-if="paymentReturned"
+        class="mt-6 flex items-start gap-3 rounded-2xl border border-electric-400/40 bg-gray-100 p-4 text-sm leading-relaxed text-gray-900"
+        role="status"
+      >
+        <AppIcon name="check" :size="18" class="mt-0.5 shrink-0 text-electric-300" />
+        <span>
+          Thank you for your payment. If SumUp confirms it, we will mark your campaign paid. Your
+          full run starts on the day you paid.
         </span>
       </div>
 
