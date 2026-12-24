@@ -105,7 +105,7 @@ const steps = [
   {
     icon: 'radio-tower',
     title: 'Go live',
-    body: 'Once we receive your payment, your advert goes live on your start date.',
+    body: 'Once we receive your payment, your advert goes live. Your full run starts from the day payment arrives.',
   },
 ]
 
@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     q: 'How long does it take for my advert to go live?',
-    a: "Once we've received your submission, our team will review it and confirm the details. Your campaign will go live once it has been approved and payment has been received.",
+    a: "Once we've received your submission, our team will review it and confirm the details. Your campaign goes live once it has been approved and payment has been received. Your full run starts from the day payment arrives.",
   },
   {
     q: 'Can I choose how often my advert plays?',

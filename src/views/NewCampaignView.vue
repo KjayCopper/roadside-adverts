@@ -60,7 +60,7 @@ const today = new Date()
 const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
 const startLabel = computed(() => {
-  if (startMode.value !== 'date') return 'As soon as approved'
+  if (startMode.value !== 'date') return 'When payment is received'
   if (!startDate.value) return 'Pick a date'
   const date = new Date(`${startDate.value}T12:00:00`)
   if (Number.isNaN(date.getTime())) return 'Pick a date'
@@ -470,9 +470,9 @@ async function submitCampaign() {
                 @click="startMode = 'asap'"
               >
                 <span class="block font-display text-sm font-black tracking-tight text-gray-900">
-                  As soon as approved
+                  As soon as paid
                 </span>
-                <span class="mt-0.5 block text-xs text-gray-400">Start when the station approves</span>
+                <span class="mt-0.5 block text-xs text-gray-400">Start on the day your payment arrives</span>
               </button>
               <button
                 type="button"
@@ -505,7 +505,8 @@ async function submitCampaign() {
                 class="mt-2 block w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-electric-400"
               />
               <p class="mt-2 text-xs leading-relaxed text-gray-400">
-                Your campaign starts on this date if the station approves it in time.
+                Your campaign starts on this date. If approval or payment comes later, it starts
+                on the day payment arrives and still runs its full length.
               </p>
             </div>
           </div>
