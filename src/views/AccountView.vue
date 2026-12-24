@@ -128,6 +128,12 @@ async function handleSignOut() {
           Log out
         </button>
         <RouterLink
+          to="/invoices"
+          class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-display text-sm font-black tracking-wide text-gray-900 uppercase transition hover:border-electric-400 hover:bg-gray-100"
+        >
+          Invoices
+        </RouterLink>
+        <RouterLink
           to="/"
           class="inline-flex items-center gap-2 text-sm font-semibold text-electric-300 hover:text-gray-900"
         >

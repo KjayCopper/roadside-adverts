@@ -28,6 +28,12 @@ const routes = [
     meta: { title: 'Your account', requiresAuth: true },
   },
   {
+    path: '/invoices',
+    name: 'invoices',
+    component: () => import('@/views/InvoicesView.vue'),
+    meta: { title: 'Invoices', requiresAuth: true },
+  },
+  {
     path: '/campaigns/new',
     name: 'campaign-new',
     component: () => import('@/views/NewCampaignView.vue'),
