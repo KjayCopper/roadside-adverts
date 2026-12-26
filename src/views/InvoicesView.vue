@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 
 import AppIcon from '@/components/AppIcon.vue'
 import { formatPrice } from '@/config/pricing'
-import { listInvoices } from '@/services/campaigns'
+import { confirmInvoice, listInvoices } from '@/services/campaigns'
 
 const route = useRoute()
 const paymentReturned = route.query.payment === 'returned'
@@ -12,12 +12,23 @@ const paymentReturned = route.query.payment === 'returned'
 const invoices = ref([])
 const loading = ref(true)
 const loadError = ref('')
+const paymentConfirmed = ref(false)
 
 function formatPence(pence) {
   return formatPrice((Number(pence) || 0) / 100)
 }
 
 onMounted(async () => {
+  // Back from SumUp: ask the BOP to verify the payment before we show the list.
+  const returnedInvoice = String(route.query.invoice || '')
+  if (paymentReturned && returnedInvoice) {
+    try {
+      const result = await confirmInvoice(returnedInvoice)
+      paymentConfirmed.value = Boolean(result?.paid)
+    } catch {
+      paymentConfirmed.value = false
+    }
+  }
   try {
     const data = await listInvoices()
     invoices.value = data.invoices || []
@@ -48,9 +59,12 @@ onMounted(async () => {
         role="status"
       >
         <AppIcon name="check" :size="18" class="mt-0.5 shrink-0 text-electric-300" />
-        <span>
-          Thank you. If you completed your payment, our team will confirm it and your invoice will
-          show as Paid.
+        <span v-if="paymentConfirmed">
+          Thank you. Your payment has been received and your invoice now shows as Paid.
+        </span>
+        <span v-else>
+          Thank you. If you completed your payment, it can take a moment to show as Paid. Refresh
+          this page in a minute to check.
         </span>
       </div>
 

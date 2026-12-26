@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 
 import AppIcon from '@/components/AppIcon.vue'
 import { formatPrice } from '@/config/pricing'
-import { getInvoice, invoicePdfUrl, payInvoice } from '@/services/campaigns'
+import { confirmInvoice, getInvoice, invoicePdfUrl, payInvoice } from '@/services/campaigns'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -30,6 +30,14 @@ function formatPence(pence) {
 }
 
 onMounted(async () => {
+  // Back from SumUp: ask the BOP to verify the payment first.
+  if (route.query.payment === 'returned') {
+    try {
+      await confirmInvoice(slug.value)
+    } catch {
+      /* fall through: the invoice view still loads */
+    }
+  }
   try {
     const data = await getInvoice(slug.value)
     invoice.value = data.invoice || null

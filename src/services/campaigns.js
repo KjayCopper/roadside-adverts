@@ -31,6 +31,13 @@ export function invoicePdfUrl(slug, { download = false } = {}) {
   return download ? `${base}?download=1` : base
 }
 
+/** Ask the BOP to check SumUp and mark the invoice paid if payment arrived. */
+export async function confirmInvoice(slug) {
+  return api(`/api/adverts/invoices/${encodeURIComponent(slug)}/confirm`, {
+    method: 'POST',
+  })
+}
+
 /** Create a SumUp checkout for one unpaid invoice and return its page URL. */
 export async function payInvoice(slug) {
   const data = await api(`/api/adverts/invoices/${encodeURIComponent(slug)}/pay`, {
